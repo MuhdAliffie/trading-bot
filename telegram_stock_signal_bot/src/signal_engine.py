@@ -1,0 +1,371 @@
+from __future__ import annotations
+
+import logging
+import time
+from datetime import UTC, date, datetime
+from typing import Iterable
+
+import pandas as pd
+
+import config
+from src.backtest import run_backtest
+from src.data_loader import load_price_data
+from src.holdings import holdings_by_ticker, list_holdings
+from src.indicators import calculate_selected_strategies
+from src.signal_scoring import label_signal, score_signal
+from src.storage import clear_daily_outputs, save_dataframe, save_json
+from src.universe import load_universe
+from src.utils import ensure_directories, now_local, setup_logging
+from src.validation import validate_ohlcv
+
+logger = logging.getLogger(__name__)
+
+
+SIGNAL_COLUMNS = [
+    "ticker",
+    "company_name",
+    "region",
+    "sector",
+    "strategy",
+    "latest_signal",
+    "latest_signal_date",
+    "latest_data_date",
+    "signal_is_recent",
+    "decision_label",
+    "score",
+    "current_price",
+    "current_position",
+    "num_completed_trades",
+    "total_return",
+    "buy_hold_return",
+    "excess_return",
+    "sharpe_ratio",
+    "max_drawdown",
+    "win_rate",
+    "profit_factor",
+    "open_position_only",
+    "data_is_valid",
+    "is_stale",
+    "not_enough_history",
+    "severe_drop",
+    "data_quality_warnings",
+    "serious_data_warning",
+    "reliability_warning",
+    "is_holding",
+    "holding_quantity",
+    "holding_average_price",
+    "latest_signal_score",
+    "trade_count_score",
+    "return_score",
+    "excess_return_score",
+    "sharpe_score",
+    "drawdown_score",
+    "win_rate_score",
+    "profit_factor_score",
+    "data_quality_score",
+    "holding_risk_score",
+]
+
+HOLDINGS_COLUMNS = [
+    "ticker",
+    "company_name",
+    "market",
+    "quantity",
+    "average_price",
+    "current_price",
+    "unrealized_return",
+    "latest_signal_by_strategy",
+    "number_of_buy_signals",
+    "number_of_sell_signals",
+    "strongest_label",
+    "alert_reason",
+]
+
+
+def _is_recent(date_text: str | None) -> bool:
+    if not date_text:
+        return False
+    try:
+        signal_date = date.fromisoformat(str(date_text)[:10])
+    except ValueError:
+        return False
+    days_old = (now_local().date() - signal_date).days
+    return 0 <= days_old <= config.RECENT_SIGNAL_DAYS
+
+
+def _join_warnings(items: Iterable[str]) -> str:
+    return "; ".join(str(item) for item in items if str(item).strip())
+
+
+def _reliability_warning(metrics: dict, validation: dict) -> str:
+    warnings: list[str] = []
+    if validation.get("serious_warnings"):
+        warnings.append(_join_warnings(validation["serious_warnings"]))
+    if validation.get("not_enough_history"):
+        warnings.append("not enough historical data")
+    if metrics.get("num_completed_trades", 0) < config.MIN_COMPLETED_TRADES:
+        warnings.append("completed trades below minimum")
+    if metrics.get("open_position_only"):
+        warnings.append("result is driven by open position only")
+    if metrics.get("total_return", 0) <= 0:
+        warnings.append("strategy total return is not positive")
+    if metrics.get("sharpe_ratio", 0) <= 0:
+        warnings.append("Sharpe ratio is not positive")
+    if metrics.get("max_drawdown", 0) < config.MAX_DRAWDOWN_LIMIT:
+        warnings.append("max drawdown exceeds configured limit")
+    if metrics.get("excess_return", 0) < 0:
+        warnings.append("underperformed buy-and-hold")
+    return _join_warnings(dict.fromkeys(warnings))
+
+
+def analyze_single_ticker(
+    universe_row: dict,
+    selected_strategies: list[str],
+    holdings_map: dict[str, dict],
+    use_cache: bool = True,
+    refresh_data: bool = False,
+    dry_run: bool = False,
+) -> tuple[list[dict], list[str]]:
+    ticker = str(universe_row["ticker"]).upper()
+    warnings: list[str] = []
+    rows: list[dict] = []
+    try:
+        price_data, loader_warnings = load_price_data(
+            ticker,
+            use_cache=use_cache,
+            refresh_data=refresh_data,
+            dry_run=dry_run,
+        )
+        warnings.extend(loader_warnings)
+        validation = validate_ohlcv(price_data)
+        if validation["serious_warnings"]:
+            warnings.extend(f"{ticker}: {warning}" for warning in validation["serious_warnings"])
+        strategy_frames = calculate_selected_strategies(
+            price_data,
+            selected_strategies,
+            config.STRATEGY_PARAMS,
+        )
+    except Exception as exc:
+        message = f"{ticker}: analysis failed: {exc}"
+        logger.exception(message)
+        return rows, [message]
+
+    holding = holdings_map.get(ticker)
+    for strategy, strategy_frame in strategy_frames.items():
+        try:
+            metrics = run_backtest(strategy_frame)
+            signal_is_recent = _is_recent(metrics.get("latest_signal_date"))
+            row = {
+                "ticker": ticker,
+                "company_name": universe_row.get("company_name", ""),
+                "region": universe_row.get("region", ""),
+                "sector": universe_row.get("sector", ""),
+                "strategy": strategy,
+                **metrics,
+                "latest_data_date": validation.get("latest_date"),
+                "signal_is_recent": signal_is_recent,
+                "data_is_valid": bool(validation["is_valid"]),
+                "is_stale": bool(validation["is_stale"]),
+                "not_enough_history": bool(validation["not_enough_history"]),
+                "severe_drop": bool(validation["severe_drop"]),
+                "data_quality_warnings": _join_warnings(validation["warnings"]),
+                "serious_data_warning": bool(validation["serious_warnings"]),
+                "reliability_warning": "",
+                "is_holding": bool(holding),
+                "holding_quantity": holding.get("quantity") if holding else "",
+                "holding_average_price": holding.get("average_price") if holding else "",
+            }
+            row["reliability_warning"] = _reliability_warning(row, validation)
+            score = score_signal(row, validation, holding)
+            row.update(score)
+            row["decision_label"] = label_signal(row, score, holding)
+            rows.append(row)
+        except Exception as exc:
+            message = f"{ticker} {strategy}: strategy failed: {exc}"
+            logger.exception(message)
+            warnings.append(message)
+    return rows, warnings
+
+
+def build_holdings_alerts(signals_df: pd.DataFrame, holdings: list[dict]) -> pd.DataFrame:
+    output_rows: list[dict] = []
+    if not holdings:
+        return pd.DataFrame(columns=HOLDINGS_COLUMNS)
+
+    for holding in holdings:
+        ticker = str(holding["ticker"]).upper()
+        subset = signals_df[signals_df["ticker"] == ticker] if not signals_df.empty else pd.DataFrame()
+        company_name = ""
+        if subset.empty:
+            output_rows.append(
+                {
+                    "ticker": ticker,
+                    "company_name": company_name,
+                    "market": holding["market"],
+                    "quantity": holding["quantity"],
+                    "average_price": holding["average_price"],
+                    "current_price": "",
+                    "unrealized_return": "",
+                    "latest_signal_by_strategy": "",
+                    "number_of_buy_signals": 0,
+                    "number_of_sell_signals": 0,
+                    "strongest_label": "Risk Alert",
+                    "alert_reason": "No current signal data for held stock.",
+                }
+            )
+            continue
+
+        company_name = str(subset["company_name"].dropna().iloc[-1])
+        current_price = float(subset["current_price"].dropna().iloc[-1])
+        average_price = float(holding["average_price"])
+        unrealized = current_price / average_price - 1 if average_price else 0.0
+        recent_subset = subset[subset["signal_is_recent"] == True]
+        buy_count = int((recent_subset["latest_signal"] == "BUY").sum())
+        sell_count = int((recent_subset["latest_signal"] == "SELL").sum())
+        strategy_text = "; ".join(
+            f"{row.strategy}:{row.latest_signal}" for row in subset.itertuples()
+        )
+        labels = set(str(label) for label in subset["decision_label"].tolist())
+        risk_reasons = subset[
+            (subset["decision_label"] == "Risk Alert")
+            | (subset["serious_data_warning"] == True)
+            | (subset["max_drawdown"] <= config.SEVERE_DRAWDOWN_LIMIT)
+            | (subset["severe_drop"] == True)
+        ]
+
+        if sell_count:
+            strongest = "Sell Alert"
+            reason = f"{sell_count} strategies triggered SELL recently."
+        elif not risk_reasons.empty or "Risk Alert" in labels:
+            strongest = "Risk Alert"
+            reason = "Risk condition detected for held stock."
+        else:
+            strongest = "Hold"
+            reason = "No sell or risk alert found."
+
+        output_rows.append(
+            {
+                "ticker": ticker,
+                "company_name": company_name,
+                "market": holding["market"],
+                "quantity": holding["quantity"],
+                "average_price": average_price,
+                "current_price": round(current_price, 4),
+                "unrealized_return": round(unrealized, 4),
+                "latest_signal_by_strategy": strategy_text,
+                "number_of_buy_signals": buy_count,
+                "number_of_sell_signals": sell_count,
+                "strongest_label": strongest,
+                "alert_reason": reason,
+            }
+        )
+
+    return pd.DataFrame(output_rows, columns=HOLDINGS_COLUMNS)
+
+
+def run_daily_analysis(
+    markets: list[str] | None = None,
+    strategies: list[str] | None = None,
+    refresh_data: bool = False,
+    use_cache: bool | None = None,
+    top_n: int | None = None,
+    send_telegram: bool = False,
+    dry_run: bool = False,
+) -> dict:
+    setup_logging()
+    ensure_directories()
+    removed_outputs = clear_daily_outputs()
+    started = datetime.now(UTC)
+    started_monotonic = time.perf_counter()
+    selected_markets = markets or config.REGIONS
+    selected_strategies = strategies or config.SELECTED_STRATEGIES
+    use_cache = config.USE_CACHE if use_cache is None else use_cache
+    top_n = top_n or config.DEFAULT_TOP_N
+    warning_rows: list[str] = []
+    all_rows: list[dict] = []
+
+    logger.info("Starting analysis for markets=%s strategies=%s", selected_markets, selected_strategies)
+    universe = load_universe(selected_markets)
+    holdings = list_holdings()
+    holdings_map = holdings_by_ticker()
+
+    for universe_row in universe.to_dict("records"):
+        rows, warnings = analyze_single_ticker(
+            universe_row,
+            selected_strategies,
+            holdings_map,
+            use_cache=use_cache,
+            refresh_data=refresh_data,
+            dry_run=dry_run,
+        )
+        all_rows.extend(rows)
+        warning_rows.extend(warnings)
+
+    signals_df = pd.DataFrame(all_rows)
+    if signals_df.empty:
+        signals_df = pd.DataFrame(columns=SIGNAL_COLUMNS)
+    else:
+        for column in SIGNAL_COLUMNS:
+            if column not in signals_df.columns:
+                signals_df[column] = ""
+        signals_df = signals_df[SIGNAL_COLUMNS]
+        signals_df = signals_df.sort_values(["decision_label", "score"], ascending=[True, False])
+
+    strong_df = signals_df[signals_df["decision_label"] == "Strong Buy"].copy()
+    if not strong_df.empty:
+        strong_df = strong_df.sort_values("score", ascending=False)
+
+    holdings_alerts_df = build_holdings_alerts(signals_df, holdings)
+
+    latest_path = save_dataframe(signals_df, "latest_signals.csv")
+    strong_path = save_dataframe(strong_df, "strong_signals.csv")
+    holdings_path = save_dataframe(holdings_alerts_df, "holdings_alerts.csv")
+
+    failed_tickers = sorted(
+        {
+            warning.split(":", 1)[0]
+            for warning in warning_rows
+            if "analysis failed" in warning or "download failed" in warning
+        }
+    )
+    elapsed_seconds = round(time.perf_counter() - started_monotonic, 2)
+    summary = {
+        "run_started_utc": started.isoformat(timespec="seconds"),
+        "run_finished_utc": datetime.now(UTC).isoformat(timespec="seconds"),
+        "elapsed_seconds": elapsed_seconds,
+        "markets_analyzed": selected_markets,
+        "strategies_used": selected_strategies,
+        "stocks_requested": int(len(universe)),
+        "stocks_analyzed": int(signals_df["ticker"].nunique()) if not signals_df.empty else 0,
+        "strong_buy_count": int(len(strong_df)),
+        "holdings_alert_count": int((holdings_alerts_df["strongest_label"].isin(["Sell Alert", "Risk Alert"])).sum())
+        if not holdings_alerts_df.empty
+        else 0,
+        "failed_tickers": failed_tickers,
+        "warnings": warning_rows[:50],
+        "dry_run": dry_run,
+        "send_telegram_requested": send_telegram,
+        "removed_daily_outputs": [str(path.name) for path in removed_outputs],
+        "outputs": {
+            "latest_signals": str(latest_path),
+            "strong_signals": str(strong_path),
+            "holdings_alerts": str(holdings_path),
+        },
+        "disclaimer": "Research and paper-trading support only. No automatic trades were placed.",
+    }
+
+    if send_telegram:
+        from src.telegram_bot import send_analysis_notifications
+
+        summary["telegram_sent"] = send_analysis_notifications(
+            summary,
+            strong_df,
+            holdings_alerts_df,
+            warning_rows,
+            top_n=top_n,
+        )
+
+    summary_path = save_json(summary, "run_summary.json")
+    summary["outputs"]["run_summary"] = str(summary_path)
+    logger.info("Analysis finished in %.2f seconds", elapsed_seconds)
+    return summary

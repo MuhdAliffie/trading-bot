@@ -1,0 +1,51 @@
+ticker,company_name,region,sector
+NVDA,NVIDIA,US,Large Cap
+AAPL,Apple,US,Large Cap
+GOOG,Alphabet (Google),US,Large Cap
+MSFT,Microsoft,US,Large Cap
+AMZN,Amazon,US,Large Cap
+AVGO,Broadcom,US,Large Cap
+META,Meta Platforms (Facebook),US,Large Cap
+TSLA,Tesla,US,Large Cap
+MU,Micron Technology,US,Large Cap
+BRK-B,Berkshire Hathaway,US,Large Cap
+LLY,Eli Lilly,US,Large Cap
+JPM,JPMorgan Chase,US,Large Cap
+WMT,Walmart,US,Large Cap
+AMD,AMD,US,Large Cap
+V,Visa,US,Large Cap
+JNJ,Johnson & Johnson,US,Large Cap
+INTC,Intel,US,Large Cap
+XOM,Exxon Mobil,US,Large Cap
+AMAT,Applied Materials,US,Large Cap
+MA,Mastercard,US,Large Cap
+ABBV,AbbVie,US,Large Cap
+CSCO,Cisco,US,Large Cap
+CAT,Caterpillar,US,Large Cap
+LRCX,Lam Research,US,Large Cap
+COST,Costco,US,Large Cap
+BAC,Bank of America,US,Large Cap
+ORCL,Oracle,US,Large Cap
+GE,General Electric,US,Large Cap
+UNH,UnitedHealth,US,Large Cap
+KO,Coca-Cola,US,Large Cap
+HD,Home Depot,US,Large Cap
+PG,Procter & Gamble,US,Large Cap
+MS,Morgan Stanley,US,Large Cap
+CVX,Chevron,US,Large Cap
+NFLX,Netflix,US,Large Cap
+MRK,Merck,US,Large Cap
+PLTR,Palantir,US,Large Cap
+KLAC,KLA,US,Large Cap
+GS,Goldman Sachs,US,Large Cap
+GEV,GE Vernova,US,Large Cap
+PM,Philip Morris International,US,Large Cap
+PANW,Palo Alto Networks,US,Large Cap
+IBM,IBM,US,Large Cap
+RTX,RTX,US,Large Cap
+TXN,Texas Instruments,US,Large Cap
+WFC,Wells Fargo,US,Large Cap
+SNDK,Sandisk,US,Large Cap
+DELL,Dell,US,Large Cap
+AXP,American Express,US,Large Cap
+C,Citigroup,US,Large Cap
