@@ -3,3 +3,5 @@ telegram_stock_signal_bot/__pycache__/
 *.pyc
 .pytest_cache/
 venv
+push.txt
+.gitignore
