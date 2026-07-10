@@ -27,12 +27,24 @@ HELP_COMMANDS = [
     ("/removeholding TICKER", "Remove one holding from the local database."),
     ("/updateholding TICKER QTY AVG_PRICE", "Update quantity and average price for an existing holding."),
     ("/clearholdings", "Delete all saved holdings."),
-    ("/signals", "Show the latest top signal rows from the most recent analysis."),
-    ("/strongbuy", "Show the latest Strong Buy candidates."),
+    ("/signals", "Show latest actionable signals for Malaysia and US."),
+    ("/signals-my", "Show latest actionable Malaysia signals. Alias: /signals_my."),
+    ("/signals-us", "Show latest actionable US signals. Alias: /signals_us."),
+    ("/strongbuy", "Show Strong Buy candidates or top Watch fallback for Malaysia and US."),
+    ("/strongbuymy", "Show Malaysia Strong Buy candidates or Watch fallback. Aliases: /strongbuy-my, /strongbuy_my."),
+    ("/strongbuy-us", "Show US Strong Buy candidates or Watch fallback. Alias: /strongbuy_us."),
     ("/sellalerts", "Show Sell Alert and Risk Alert rows for your holdings."),
+    ("/readguide", "Learn how to read scores, labels, dates, and reasons in bot responses."),
+    ("/analysismethod", "Learn how the bot analyzes stocks and creates labels."),
+    ("/updateuniverse", "Refresh Malaysia and US universe lists with the newest top 100 stocks."),
     ("/analyze", "Run the daily Malaysia and US analysis, then send the Telegram summary."),
     ("/status", "Show the latest run status, counts, and timestamp."),
 ]
+
+MARKET_TITLES = {
+    "Malaysia": "Malaysia",
+    "US": "US",
+}
 
 
 def _pid_exists(pid: int) -> bool:
@@ -110,6 +122,27 @@ def _display_company(row) -> str:
     return company_name or ticker
 
 
+def _text_value(value) -> str:
+    if pd.isna(value):
+        return ""
+    return str(value).strip()
+
+
+def _bool_value(value) -> bool:
+    if isinstance(value, bool):
+        return value
+    return str(value).strip().lower() in {"1", "true", "yes", "y", "on"}
+
+
+def _float_value(value, default: float = 0.0) -> float:
+    if pd.isna(value):
+        return default
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return default
+
+
 def _format_signal_rows(df: pd.DataFrame, title: str, top_n: int) -> str:
     lines = [title]
     if df.empty:
@@ -126,6 +159,163 @@ def _format_signal_rows(df: pd.DataFrame, title: str, top_n: int) -> str:
         )
     if len(df) > top_n:
         lines.append(f"...and {len(df) - top_n} more saved locally.")
+    return "\n".join(lines)
+
+
+def _filter_by_market(df: pd.DataFrame, market: str | None) -> pd.DataFrame:
+    if market is None or df.empty:
+        return df
+    if "region" not in df.columns:
+        return df.iloc[0:0].copy()
+    return df[df["region"].astype(str).str.casefold() == market.casefold()].copy()
+
+
+def _market_title(market: str | None, base_title: str) -> str:
+    if market is None:
+        return base_title
+    return f"{MARKET_TITLES.get(market, market)} {base_title}"
+
+
+def build_signals_message(frame: pd.DataFrame, market: str | None = None, top_n: int = 10) -> str:
+    if frame.empty:
+        return "No latest signal file found. Run /analyze first."
+    frame = _filter_by_market(frame, market)
+    actionable_labels = ["Strong Buy", "Watch", "Sell Alert", "Risk Alert"]
+    actionable = frame[frame["decision_label"].isin(actionable_labels)].copy()
+    if actionable.empty:
+        market_text = f" {MARKET_TITLES.get(market, market)}" if market else ""
+        return (
+            f"No recent actionable{market_text} signals found. "
+            "Run /strongbuy or check outputs/latest_signals.csv for all rows."
+        )
+    actionable = actionable.sort_values("score", ascending=False).head(top_n)
+    return _format_signal_rows(
+        actionable,
+        _market_title(market, "Latest Actionable Signals"),
+        top_n,
+    )
+
+
+def _strongbuy_blockers(row) -> str:
+    blockers: list[str] = []
+    warning = _text_value(getattr(row, "reliability_warning", ""))
+    if warning:
+        blockers.extend(part.strip() for part in warning.split(";") if part.strip())
+
+    if _text_value(getattr(row, "latest_signal", "")) != "BUY":
+        blockers.append("latest signal is not BUY")
+    if not _bool_value(getattr(row, "signal_is_recent", False)):
+        blockers.append("BUY signal is not recent")
+    if _float_value(getattr(row, "score", 0)) < 70:
+        blockers.append("score below 70")
+    if _float_value(getattr(row, "num_completed_trades", 0)) < config.MIN_COMPLETED_TRADES:
+        blockers.append("completed trades below minimum")
+    if _float_value(getattr(row, "total_return", 0)) <= 0:
+        blockers.append("strategy total return is not positive")
+    if _float_value(getattr(row, "sharpe_ratio", 0)) <= 0:
+        blockers.append("Sharpe ratio is not positive")
+    if _float_value(getattr(row, "max_drawdown", 0)) < config.MAX_DRAWDOWN_LIMIT:
+        blockers.append("max drawdown exceeds configured limit")
+    if _bool_value(getattr(row, "serious_data_warning", False)):
+        blockers.append("serious data warning")
+    if _bool_value(getattr(row, "is_stale", False)):
+        blockers.append("price data is stale")
+    if _bool_value(getattr(row, "not_enough_history", False)):
+        blockers.append("not enough historical data")
+    if _bool_value(getattr(row, "open_position_only", False)):
+        blockers.append("result is driven by open position only")
+
+    unique = list(dict.fromkeys(blockers))
+    if not unique:
+        return "did not meet all Strong Buy filters"
+    return "; ".join(unique[:2])
+
+
+def _format_near_miss_rows(df: pd.DataFrame, title: str, top_n: int) -> str:
+    lines = [title]
+    if df.empty:
+        lines.append("None. Run /analyze to refresh signals.")
+        return "\n".join(lines)
+
+    for index, row in enumerate(df.head(top_n).itertuples(), start=1):
+        trigger_date = _text_value(getattr(row, "latest_signal_date", ""))
+        date_text = f"Trigger: {trigger_date or 'none'}"
+        lines.append(
+            f"{index}. {_display_company(row)} | {row.strategy} | Score {row.score:.0f} | "
+            f"{date_text} | Reason: {_strongbuy_blockers(row)}"
+        )
+    if len(df) > top_n:
+        lines.append(f"...and {len(df) - top_n} more saved locally.")
+    return "\n".join(lines)
+
+
+def _strongbuy_fallback_candidates(latest_frame: pd.DataFrame, market: str | None) -> pd.DataFrame:
+    latest_frame = _filter_by_market(latest_frame, market)
+    if latest_frame.empty:
+        return latest_frame
+
+    candidates = latest_frame[
+        latest_frame["decision_label"].eq("Watch")
+        & latest_frame["latest_signal"].eq("BUY")
+    ].copy()
+    if candidates.empty:
+        candidates = latest_frame[latest_frame["decision_label"].eq("Watch")].copy()
+    if candidates.empty:
+        candidates = latest_frame[
+            latest_frame["decision_label"].eq("Insufficient Evidence")
+            & latest_frame["latest_signal"].eq("BUY")
+        ].copy()
+    if candidates.empty:
+        return candidates
+
+    candidates["signal_recent_rank"] = candidates["signal_is_recent"].apply(lambda value: 1 if _bool_value(value) else 0)
+    candidates = candidates.sort_values(
+        ["signal_recent_rank", "score"],
+        ascending=[False, False],
+    )
+    return candidates.drop(columns=["signal_recent_rank"])
+
+
+def build_strongbuy_message(
+    frame: pd.DataFrame,
+    market: str | None = None,
+    top_n: int = 10,
+    latest_frame: pd.DataFrame | None = None,
+) -> str:
+    frame = _filter_by_market(frame, market)
+    title = _market_title(market, "Strong Buy Candidates")
+    if not frame.empty:
+        return _format_signal_rows(frame, title, top_n)
+
+    if latest_frame is None or latest_frame.empty:
+        return "\n".join([title, "None. Run /analyze to refresh signals."])
+
+    candidates = _strongbuy_fallback_candidates(latest_frame, market)
+    fallback_title = _market_title(market, "No Strong Buy. Top Watch Candidates")
+    return _format_near_miss_rows(candidates, fallback_title, top_n)
+
+
+def format_universe_refresh_message(counts: dict, requested_count: int) -> str:
+    malaysia_count = counts.get("Malaysia", 0)
+    us_count = counts.get("US", 0)
+    lines = [
+        "Universe list updated.",
+        f"Requested: top {requested_count} stocks per market.",
+        f"Malaysia saved: {malaysia_count}",
+        f"US saved: {us_count}",
+        "",
+        "Run /analyze to generate fresh signals from the updated universe.",
+    ]
+    sources = counts.get("sources") or {}
+    if sources:
+        lines.extend(
+            [
+                "",
+                "Sources:",
+                f"Malaysia: {sources.get('Malaysia', 'unknown')}",
+                f"US: {sources.get('US', 'unknown')}",
+            ]
+        )
     return "\n".join(lines)
 
 
@@ -278,26 +468,145 @@ async def clearholdings_command(update, context) -> None:
 
 async def signals_command(update, context) -> None:
     frame = load_output_csv("latest_signals.csv")
-    if frame.empty:
-        await _reply(update, "No latest signal file found. Run /analyze first.")
-        return
-    actionable_labels = ["Strong Buy", "Watch", "Sell Alert", "Risk Alert"]
-    actionable = frame[frame["decision_label"].isin(actionable_labels)].copy()
-    if actionable.empty:
-        await _reply(update, "No recent actionable signals found. Run /strongbuy or check outputs/latest_signals.csv for all rows.")
-        return
-    actionable = actionable.sort_values("score", ascending=False).head(10)
-    await _reply(update, _format_signal_rows(actionable, "Latest Actionable Signals", 10))
+    await _reply(update, build_signals_message(frame))
+
+
+async def signals_my_command(update, context) -> None:
+    frame = load_output_csv("latest_signals.csv")
+    await _reply(update, build_signals_message(frame, "Malaysia"))
+
+
+async def signals_us_command(update, context) -> None:
+    frame = load_output_csv("latest_signals.csv")
+    await _reply(update, build_signals_message(frame, "US"))
 
 
 async def strongbuy_command(update, context) -> None:
     frame = load_output_csv("strong_signals.csv")
-    await _reply(update, _format_signal_rows(frame, "Strong Buy Candidates", 10))
+    latest_frame = load_output_csv("latest_signals.csv")
+    await _reply(update, build_strongbuy_message(frame, latest_frame=latest_frame))
+
+
+async def strongbuy_my_command(update, context) -> None:
+    frame = load_output_csv("strong_signals.csv")
+    latest_frame = load_output_csv("latest_signals.csv")
+    await _reply(update, build_strongbuy_message(frame, "Malaysia", latest_frame=latest_frame))
+
+
+async def strongbuy_us_command(update, context) -> None:
+    frame = load_output_csv("strong_signals.csv")
+    latest_frame = load_output_csv("latest_signals.csv")
+    await _reply(update, build_strongbuy_message(frame, "US", latest_frame=latest_frame))
 
 
 async def sellalerts_command(update, context) -> None:
     frame = load_output_csv("holdings_alerts.csv")
     await _reply(update, _format_holdings_alerts(frame, 10))
+
+
+def readguide_text() -> str:
+    return "\n".join(
+        [
+            "How To Read Bot Responses",
+            "",
+            "Run /analyze first. The bot reads the latest saved CSV outputs; /signals and /strongbuy do not refresh prices by themselves.",
+            "",
+            "Row format:",
+            "Company (TICKER) | Strategy | Score N | Trigger: date | Data: date",
+            "",
+            "Company/Ticker: the stock being evaluated.",
+            "Strategy: the rule that produced the signal, such as MACD, VWAP, ATR_Breakout, Donchian_Channel, EMA_Crossover, or Supertrend.",
+            "Score: 0 to 100 style ranking. Higher is better, but it is not a price target and not a guarantee.",
+            "Trigger: when the latest BUY or SELL signal appeared.",
+            "Data: the newest market data date used in that run.",
+            "",
+            "Decision labels:",
+            "Strong Buy: strict filter passed. It needs a recent BUY, score at least 70, positive return, positive Sharpe, acceptable drawdown, enough trades, and no major warning.",
+            "Watch: interesting candidate, but it missed at least one Strong Buy filter. Review manually before acting.",
+            "No Strong Buy. Top Watch Candidates: there are no strict Strong Buy rows, so the bot shows the best Watch candidates instead.",
+            "Reason: explains why a Watch candidate did not become Strong Buy, for example underperformed buy-and-hold, max drawdown exceeds limit, score below 70, or BUY signal is not recent.",
+            "Insufficient Evidence: signal is too old, history is too short, data is stale, trades are too few, or the result is too fragile.",
+            "Avoid: weak, negative, or risky setup.",
+            "Sell Alert: a saved holding has a recent SELL signal.",
+            "Risk Alert: a saved holding has risk conditions such as severe drawdown, stale/bad data, or weak performance.",
+            "",
+            "Useful commands:",
+            "/signals shows both markets. /signals-my and /signals-us filter by market.",
+            "/strongbuy shows both markets. /strongbuymy and /strongbuy-us filter by market.",
+            "/sellalerts checks your saved holdings. Add holdings with /addholding TICKER MARKET QTY AVG_PRICE.",
+            "/status shows the latest run counts and timestamp.",
+            "",
+            "Important: this is research and paper-trading support only. No automatic trades are placed. Always review manually in Moomoo before trading.",
+        ]
+    )
+
+
+async def readguide_command(update, context) -> None:
+    await _reply(update, readguide_text())
+
+
+def analysismethod_text() -> str:
+    return "\n".join(
+        [
+            "Analysis Method",
+            "",
+            "1. Build universe",
+            "The bot reads Malaysia and US tickers from data/universe/*.csv. /updateuniverse refreshes those lists from online market-cap sources.",
+            "",
+            "2. Load price data",
+            "For each ticker, it loads OHLCV price data from yfinance or the local cache. Dry-run mode uses synthetic test data.",
+            "",
+            "3. Validate data quality",
+            "It checks for missing columns, bad prices, stale data, short history, and severe recent drops. Bad or weak data lowers confidence.",
+            "",
+            "4. Run strategies",
+            "Each stock is tested across Supertrend, EMA_Crossover, Donchian_Channel, ATR_Breakout, VWAP, and MACD unless you choose a smaller set.",
+            "",
+            "Strategy idea:",
+            "Supertrend: trend turns bullish when price breaks above an ATR-based band.",
+            "EMA_Crossover: bullish when fast EMA is above slow EMA.",
+            "Donchian_Channel: bullish breakout above recent highs, bearish break below recent lows.",
+            "ATR_Breakout: bullish or bearish move larger than recent volatility.",
+            "VWAP: bullish when price is above rolling VWAP.",
+            "MACD: bullish when MACD is above its signal line.",
+            "",
+            "5. Backtest each strategy",
+            "The bot simulates being in the stock while the strategy position is active. It calculates total return, buy-and-hold return, excess return, Sharpe ratio, max drawdown, win rate, profit factor, and completed trades.",
+            "",
+            "6. Score the setup",
+            "The score combines latest signal, trade count, return, excess return, Sharpe, drawdown, win rate, profit factor, data quality, and holding risk. Higher is better, but it is not a prediction or price target.",
+            "",
+            "7. Create labels",
+            "Strong Buy needs a recent BUY, enough completed trades, score at least 70, positive return, positive Sharpe, acceptable drawdown, and no major warning.",
+            "Watch means the setup is interesting but missed at least one strict Strong Buy filter.",
+            "Insufficient Evidence means the signal is old, history is short, data is stale, trades are too few, or the result is fragile.",
+            "Avoid means the setup is weak, negative, or risky.",
+            "Sell Alert and Risk Alert only apply to stocks you saved with /addholding.",
+            "",
+            "8. Save outputs",
+            "Results are saved in outputs/latest_signals.csv, strong_signals.csv, holdings_alerts.csv, and run_summary.json. Telegram commands read these saved outputs.",
+            "",
+            "Important: this is rule-based research support only. It does not use AI prediction, does not read live news, and does not place trades.",
+        ]
+    )
+
+
+async def analysismethod_command(update, context) -> None:
+    await _reply(update, analysismethod_text())
+
+
+async def update_universe_command(update, context) -> None:
+    top_n = config.DEFAULT_WATCHLIST_TOP_N
+    await _reply(update, f"Universe refresh started for top {top_n} Malaysia and US stocks.")
+    try:
+        from src.watchlist_fetcher import refresh_top_watchlists
+
+        counts = await asyncio.to_thread(refresh_top_watchlists, top_n)
+    except Exception as exc:
+        logger.exception("Universe refresh failed.")
+        await _reply(update, f"Universe refresh failed: {exc}")
+        return
+    await _reply(update, format_universe_refresh_message(counts, top_n))
 
 
 async def analyze_command(update, context) -> None:
@@ -354,7 +663,7 @@ def run_bot() -> bool:
         print("TELEGRAM_BOT_TOKEN is not configured. Copy .env.example to .env and add your token.")
         return False
     try:
-        from telegram.ext import Application, CommandHandler
+        from telegram.ext import Application, CommandHandler, MessageHandler, filters
     except ImportError:
         print("python-telegram-bot is not installed. Run pip install -r requirements.txt.")
         return False
@@ -371,9 +680,29 @@ def run_bot() -> bool:
         application.add_handler(CommandHandler("removeholding", removeholding_command))
         application.add_handler(CommandHandler("updateholding", updateholding_command))
         application.add_handler(CommandHandler("clearholdings", clearholdings_command))
+        application.add_handler(MessageHandler(filters.Regex(r"^/signals-my(?:@\w+)?(?:\s|$)"), signals_my_command))
+        application.add_handler(MessageHandler(filters.Regex(r"^/signals-us(?:@\w+)?(?:\s|$)"), signals_us_command))
+        application.add_handler(MessageHandler(filters.Regex(r"^/strongbuy-my(?:@\w+)?(?:\s|$)"), strongbuy_my_command))
+        application.add_handler(MessageHandler(filters.Regex(r"^/strongbuy-us(?:@\w+)?(?:\s|$)"), strongbuy_us_command))
+        application.add_handler(MessageHandler(filters.Regex(r"^/update-universe(?:@\w+)?(?:\s|$)"), update_universe_command))
+        application.add_handler(MessageHandler(filters.Regex(r"^/refresh-watchlists(?:@\w+)?(?:\s|$)"), update_universe_command))
+        application.add_handler(MessageHandler(filters.Regex(r"^/read-guide(?:@\w+)?(?:\s|$)"), readguide_command))
+        application.add_handler(MessageHandler(filters.Regex(r"^/analysis-method(?:@\w+)?(?:\s|$)"), analysismethod_command))
         application.add_handler(CommandHandler("signals", signals_command))
+        application.add_handler(CommandHandler("signals_my", signals_my_command))
+        application.add_handler(CommandHandler("signals_us", signals_us_command))
         application.add_handler(CommandHandler("strongbuy", strongbuy_command))
+        application.add_handler(CommandHandler(["strongbuymy", "strongbuy_my"], strongbuy_my_command))
+        application.add_handler(CommandHandler("strongbuy_us", strongbuy_us_command))
         application.add_handler(CommandHandler("sellalerts", sellalerts_command))
+        application.add_handler(CommandHandler(["readguide", "read_guide"], readguide_command))
+        application.add_handler(CommandHandler(["analysismethod", "analysis_method"], analysismethod_command))
+        application.add_handler(
+            CommandHandler(
+                ["updateuniverse", "update_universe", "refreshwatchlists", "refresh_watchlists"],
+                update_universe_command,
+            )
+        )
         application.add_handler(CommandHandler("analyze", analyze_command))
         application.add_handler(CommandHandler("status", status_command))
         print("Telegram bot is running. Press Ctrl+C to stop.")

@@ -8,44 +8,93 @@ AVGO,Broadcom,US,Large Cap
 META,Meta Platforms (Facebook),US,Large Cap
 TSLA,Tesla,US,Large Cap
 MU,Micron Technology,US,Large Cap
-BRK-B,Berkshire Hathaway,US,Large Cap
 LLY,Eli Lilly,US,Large Cap
+BRK-B,Berkshire Hathaway,US,Large Cap
 JPM,JPMorgan Chase,US,Large Cap
 WMT,Walmart,US,Large Cap
 AMD,AMD,US,Large Cap
 V,Visa,US,Large Cap
 JNJ,Johnson & Johnson,US,Large Cap
-INTC,Intel,US,Large Cap
 XOM,Exxon Mobil,US,Large Cap
+INTC,Intel,US,Large Cap
 AMAT,Applied Materials,US,Large Cap
-MA,Mastercard,US,Large Cap
-ABBV,AbbVie,US,Large Cap
 CSCO,Cisco,US,Large Cap
-CAT,Caterpillar,US,Large Cap
+MA,Mastercard,US,Large Cap
 LRCX,Lam Research,US,Large Cap
-COST,Costco,US,Large Cap
+ABBV,AbbVie,US,Large Cap
+CAT,Caterpillar,US,Large Cap
 BAC,Bank of America,US,Large Cap
 ORCL,Oracle,US,Large Cap
-GE,General Electric,US,Large Cap
+COST,Costco,US,Large Cap
 UNH,UnitedHealth,US,Large Cap
+GE,General Electric,US,Large Cap
 KO,Coca-Cola,US,Large Cap
-HD,Home Depot,US,Large Cap
-PG,Procter & Gamble,US,Large Cap
 MS,Morgan Stanley,US,Large Cap
 CVX,Chevron,US,Large Cap
+PG,Procter & Gamble,US,Large Cap
+HD,Home Depot,US,Large Cap
 NFLX,Netflix,US,Large Cap
-MRK,Merck,US,Large Cap
-PLTR,Palantir,US,Large Cap
-KLAC,KLA,US,Large Cap
 GS,Goldman Sachs,US,Large Cap
+PLTR,Palantir,US,Large Cap
+MRK,Merck,US,Large Cap
+KLAC,KLA,US,Large Cap
+DELL,Dell,US,Large Cap
 GEV,GE Vernova,US,Large Cap
 PM,Philip Morris International,US,Large Cap
-PANW,Palo Alto Networks,US,Large Cap
-IBM,IBM,US,Large Cap
-RTX,RTX,US,Large Cap
 TXN,Texas Instruments,US,Large Cap
-WFC,Wells Fargo,US,Large Cap
+IBM,IBM,US,Large Cap
+PANW,Palo Alto Networks,US,Large Cap
 SNDK,Sandisk,US,Large Cap
-DELL,Dell,US,Large Cap
-AXP,American Express,US,Large Cap
+WFC,Wells Fargo,US,Large Cap
+RTX,RTX,US,Large Cap
 C,Citigroup,US,Large Cap
+AXP,American Express,US,Large Cap
+ANET,Arista Networks,US,Large Cap
+MRVL,Marvell Technology,US,Large Cap
+CRWD,CrowdStrike,US,Large Cap
+QCOM,QUALCOMM,US,Large Cap
+APH,Amphenol,US,Large Cap
+WDC,Western Digital,US,Large Cap
+MCD,McDonald,US,Large Cap
+TMUS,T-Mobile US,US,Large Cap
+AMGN,Amgen,US,Large Cap
+TMO,Thermo Fisher Scientific,US,Large Cap
+ADI,Analog Devices,US,Large Cap
+PEP,Pepsico,US,Large Cap
+NEE,Nextera Energy,US,Large Cap
+SCHW,Charles Schwab,US,Large Cap
+VZ,Verizon,US,Large Cap
+BA,Boeing,US,Large Cap
+APP,AppLovin,US,Large Cap
+UNP,Union Pacific Corporation,US,Large Cap
+GILD,Gilead Sciences,US,Large Cap
+DIS,Walt Disney,US,Large Cap
+TJX,TJX Companies,US,Large Cap
+BLK,BlackRock,US,Large Cap
+GLW,Corning,US,Large Cap
+ABT,Abbott Laboratories,US,Large Cap
+WELL,Welltower,US,Large Cap
+IBKR,Interactive Brokers,US,Large Cap
+DE,Deere & Company (John Deere),US,Large Cap
+UBER,Uber,US,Large Cap
+BX,Blackstone Group,US,Large Cap
+T,AT&T,US,Large Cap
+ISRG,Intuitive Surgical,US,Large Cap
+SCCO,Southern Copper,US,Large Cap
+DHR,Danaher,US,Large Cap
+PFE,Pfizer,US,Large Cap
+BKNG,Booking Holdings (Booking.com),US,Large Cap
+PLD,Prologis,US,Large Cap
+PGR,Progressive,US,Large Cap
+CRM,Salesforce,US,Large Cap
+COP,ConocoPhillips,US,Large Cap
+CVS,CVS Health,US,Large Cap
+SPGI,S&P Global,US,Large Cap
+VRTX,Vertex Pharmaceuticals,US,Large Cap
+SYK,Stryker Corporation,US,Large Cap
+VRT,Vertiv Holdings,US,Large Cap
+COF,Capital One,US,Large Cap
+SBUX,Starbucks,US,Large Cap
+FTNT,Fortinet,US,Large Cap
+PH,Parker-Hannifin,US,Large Cap
+MO,Altria Group,US,Large Cap

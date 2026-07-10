@@ -6,6 +6,8 @@ This project is for research and paper-trading decision support only. It does no
 
 ## Setup
 
+For a detailed Windows PowerShell walkthrough, see [RUN_GUIDE.md](RUN_GUIDE.md).
+
 ```bash
 pip install -r requirements.txt
 cp .env.example .env
@@ -48,7 +50,7 @@ Malaysia tickers should use yfinance-compatible Bursa symbols such as `1155.KL`.
 ```bash
 python main.py holdings add AAPL US 10 190.50
 python main.py holdings list
-python main.py refresh-watchlists --top-n 50
+python main.py refresh-watchlists --top-n 100
 python main.py analyze --markets Malaysia US --dry-run
 python main.py analyze --send-telegram
 python main.py bot
@@ -65,7 +67,7 @@ python main.py analyze --markets US --strategies Supertrend MACD VWAP --top-n 5
 python main.py analyze --markets Malaysia US --send-telegram
 python main.py analyze --refresh-data
 python main.py analyze --no-cache
-python main.py refresh-watchlists --top-n 50
+python main.py refresh-watchlists --top-n 100
 python main.py holdings add 1155.KL Malaysia 1000 10.20
 python main.py holdings remove AAPL
 python main.py signals
@@ -82,8 +84,15 @@ python main.py signals
 /updateholding TICKER QTY AVG_PRICE
 /clearholdings
 /signals
+/signals-my
+/signals-us
 /strongbuy
+/strongbuymy
+/strongbuy-us
 /sellalerts
+/readguide
+/analysismethod
+/updateuniverse
 /analyze
 /status
 ```
@@ -95,6 +104,13 @@ Examples:
 /addholding 1155.KL Malaysia 1000 10.20
 /removeholding AAPL
 /analyze
+/signals-my
+/signals-us
+/strongbuymy
+/strongbuy-us
+/readguide
+/analysismethod
+/updateuniverse
 ```
 
 ## Outputs

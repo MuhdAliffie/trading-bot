@@ -94,3 +94,4 @@ RUN_US_AFTER_CLOSE_TIME = os.getenv("RUN_US_AFTER_CLOSE_TIME", "06:30")
 TIMEZONE = os.getenv("TIMEZONE", "Asia/Kuala_Lumpur")
 
 DEFAULT_TOP_N = int(os.getenv("DEFAULT_TOP_N", "10"))
+DEFAULT_WATCHLIST_TOP_N = int(os.getenv("DEFAULT_WATCHLIST_TOP_N", "100"))

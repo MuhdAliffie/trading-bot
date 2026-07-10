@@ -30,7 +30,7 @@ def _request_get(url: str, **kwargs) -> requests.Response:
     return response
 
 
-def fetch_us_top_companies(limit: int = 50) -> list[dict]:
+def fetch_us_top_companies(limit: int = 100) -> list[dict]:
     response = _request_get(US_MARKET_CAP_URL)
     rows: list[dict] = []
     for table_row in re.findall(r"<tr>(.*?)</tr>", response.text, flags=re.S):
@@ -125,7 +125,7 @@ def yahoo_search_kl_symbol(company_name: str, tradingview_symbol: str | None = N
     return None
 
 
-def fetch_malaysia_top_companies(limit: int = 50) -> list[dict]:
+def fetch_malaysia_top_companies(limit: int = 100) -> list[dict]:
     tradingview_rows = fetch_tradingview_malaysia_large_caps(range_size=max(limit + 40, 90))
     rows: list[dict] = []
     seen: set[str] = set()
@@ -158,7 +158,7 @@ def write_watchlist(region: str, rows: list[dict]) -> None:
         writer.writerows(rows)
 
 
-def refresh_top_watchlists(top_n: int = 50) -> dict:
+def refresh_top_watchlists(top_n: int = 100) -> dict:
     us_rows = fetch_us_top_companies(top_n)
     malaysia_rows = fetch_malaysia_top_companies(top_n)
     write_watchlist("US", us_rows)

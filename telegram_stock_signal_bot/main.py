@@ -32,7 +32,7 @@ def build_parser() -> argparse.ArgumentParser:
     subparsers.add_parser("schedule", help="Run the built-in daily scheduler.")
     subparsers.add_parser("signals", help="Print latest saved signals.")
     refresh = subparsers.add_parser("refresh-watchlists", help="Fetch top market-cap watchlists.")
-    refresh.add_argument("--top-n", type=int, default=50)
+    refresh.add_argument("--top-n", type=int, default=config.DEFAULT_WATCHLIST_TOP_N)
 
     holdings = subparsers.add_parser("holdings", help="Manage saved holdings.")
     holdings_sub = holdings.add_subparsers(dest="holdings_command", required=True)

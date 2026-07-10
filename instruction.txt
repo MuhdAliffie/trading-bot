@@ -1,0 +1,750 @@
+You are working with my existing Python trading backtesting project, but I want to create a new cleaner project folder for a practical Telegram signal generator.
+
+My current uploaded project includes:
+
+* main.py
+* config.py
+* universe.py
+* data_loader.py
+* validation.py
+* indicators.py
+* backtest.py
+* parallel_runner.py
+* research.py
+* reporting.py
+* visualization.py
+
+The old project is too heavy because it generates full reports, research validation, charts, walk-forward tests, parameter sensitivity, cost sensitivity, statistical tests, and large CSV outputs. I do not want that behavior for this new project.
+
+Create a new project folder named:
+
+```bash
+telegram_stock_signal_bot
+```
+
+Do not modify the old project unless absolutely necessary. Copy only the useful logic into the new folder.
+
+Main objective:
+Build a practical daily stock signal generator that analyzes only the Malaysian and US stock markets, then sends me Telegram messages with strong buy and sell/risk alerts after the program finishes calculating.
+
+This is for research and paper-trading decision support only. It is not financial advice.
+
+## 1. New project purpose
+
+The new project should do four things:
+
+1. Analyze only Malaysia and US stocks because I will use Moomoo to trade.
+2. Generate only useful daily trading signals, especially Strong Buy and Sell/Risk Alert.
+3. Send the results to me through Telegram automatically after the daily analysis finishes.
+4. Allow me to tell the Telegram bot which stocks I am currently holding, so the bot can monitor those holdings and alert me when a sell signal or risk alert appears.
+
+This should be a clean signal generator, not a full academic report generator.
+
+## 2. Remove old report-heavy behavior
+
+In this new project, do not generate:
+
+* full Markdown performance reports
+* large research reports
+* chart folders
+* trade timeline charts
+* parameter sensitivity results
+* cost sensitivity results
+* walk-forward validation results
+* statistical test reports
+* robustness research reports
+* big visualization outputs
+
+Instead, keep only compact useful files:
+
+```text
+data/
+data/cache/
+data/universe/
+data/state/
+logs/
+outputs/
+outputs/latest_signals.csv
+outputs/strong_signals.csv
+outputs/holdings_alerts.csv
+outputs/run_summary.json
+```
+
+Before each new daily run, clear old signal outputs from `outputs/`, but do not delete:
+
+* cached price data
+* user holdings database
+* Telegram configuration
+* logs unless a log rotation system is implemented
+
+Add a safe function:
+
+```python
+clear_daily_outputs()
+```
+
+This should remove old daily output CSV/JSON files, not important saved state.
+
+## 3. Markets to analyze
+
+Only analyze:
+
+```python
+REGIONS = ["Malaysia", "US"]
+```
+
+Do not analyze:
+
+* Asia
+* Europe
+
+For Malaysia stocks, use Bursa tickers compatible with yfinance, such as `.KL` tickers.
+
+For US stocks, use normal US tickers such as `AAPL`, `MSFT`, `NVDA`, etc.
+
+The universe should be configurable:
+
+```text
+data/universe/malaysia_watchlist.csv
+data/universe/us_watchlist.csv
+```
+
+Each CSV should contain:
+
+```text
+ticker,company_name,region,sector
+```
+
+If the watchlist files do not exist, create starter templates.
+
+Do not automatically force 100 stocks if I only want a smaller watchlist. The bot should be able to analyze a practical number of stocks.
+
+## 4. Strategy selection
+
+Do not run all 18 strategies by default.
+
+Use a practical default strategy set:
+
+```python
+DEFAULT_STRATEGIES = [
+    "Supertrend",
+    "EMA_Crossover",
+    "Donchian_Channel",
+    "ATR_Breakout",
+    "VWAP",
+    "MACD",
+]
+```
+
+The user should be able to change this in `config.py` or `.env`.
+
+Only calculate indicators required for selected strategies. Do not calculate all indicators if only 5 or 6 strategies are used.
+
+Create or reuse:
+
+```python
+calculate_selected_strategies(df, selected_strategies, strategy_params)
+```
+
+This function should calculate only the needed columns for selected strategies.
+
+## 5. Analysis depth should be sufficient but not excessive
+
+The program should be fast enough for daily use but still reliable enough for decision support.
+
+Daily analysis should include:
+
+* Data download or cached data loading
+* Data quality check
+* Latest signal date check
+* Strategy signal generation
+* Backtest summary for selected strategies
+* Basic reliability filter
+* Strong Buy / Watch / Sell / Risk Alert labeling
+* Holdings-specific sell alert check
+* Telegram message sending
+
+Daily analysis should not run heavy research stages.
+
+The signal decision should be based on:
+
+* latest signal
+* signal date validity
+* completed trade count
+* total return
+* excess return versus buy-and-hold
+* Sharpe ratio
+* max drawdown
+* win rate
+* profit factor if available
+* data quality warnings
+* whether the stock is currently held by the user
+
+## 6. Signal labels
+
+Create a final decision label for each stock-strategy row:
+
+```text
+Strong Buy
+Watch
+Hold
+Sell Alert
+Risk Alert
+Avoid
+Insufficient Evidence
+```
+
+Suggested rules:
+
+### Strong Buy
+
+A row can be Strong Buy only if:
+
+* latest_signal == BUY
+* latest_signal_date is valid and recent
+* num_completed_trades >= 5
+* total_return > 0
+* sharpe_ratio > 0
+* max_drawdown is not worse than the configured limit
+* no serious data validation error
+* reliability_warning is empty
+* preferably excess_return > 0, but allow configuration
+
+### Watch
+
+A row can be Watch if:
+
+* latest_signal == BUY
+* data is valid
+* but evidence is weaker than Strong Buy
+
+### Sell Alert
+
+A row can be Sell Alert if:
+
+* latest_signal == SELL
+* stock is in my holdings list
+* signal date is recent
+
+### Risk Alert
+
+A row can be Risk Alert if the stock is in my holdings list and any of these happen:
+
+* latest_signal == SELL from multiple strategies
+* max_drawdown is very high
+* strategy performance is poor
+* data shows severe price drop
+* latest data is stale
+* data quality warning is serious
+
+### Insufficient Evidence
+
+Use this if:
+
+* completed trades < minimum required trades
+* latest signal date is missing or invalid
+* data is stale
+* strategy result is driven by open position only
+* not enough historical data
+
+## 7. Holdings management through Telegram
+
+The Telegram bot should allow me to manage my current holdings.
+
+Use a small local database:
+
+```text
+data/state/holdings.json
+```
+
+or SQLite:
+
+```text
+data/state/bot_state.sqlite
+```
+
+I prefer SQLite if practical.
+
+The bot should support these commands:
+
+```text
+/start
+/help
+/holdings
+/addholding TICKER MARKET QTY AVG_PRICE
+/removeholding TICKER
+/updateholding TICKER QTY AVG_PRICE
+/clearholdings
+/signals
+/strongbuy
+/sellalerts
+/analyze
+/status
+```
+
+Examples:
+
+```text
+/addholding AAPL US 10 190.50
+/addholding 1155.KL Malaysia 1000 10.20
+/removeholding AAPL
+/holdings
+/analyze
+```
+
+The bot should store:
+
+```text
+ticker
+market
+quantity
+average_price
+date_added
+notes
+```
+
+When analysis finishes, the bot should compare latest signals against my holdings.
+
+If I hold a stock and there is a sell/risk alert, send me a specific message like:
+
+```text
+SELL ALERT: AAPL
+Reason: 3 strategies triggered SELL today.
+Current price: ...
+Your average price: ...
+Estimated unrealized return: ...
+Suggested action: Review manually before trading.
+```
+
+Do not place trades automatically.
+
+## 8. Telegram notification behavior
+
+Use Telegram Bot API through a standard Python library such as `python-telegram-bot` or direct HTTP requests.
+
+Configuration should use `.env`:
+
+```text
+TELEGRAM_BOT_TOKEN=
+TELEGRAM_CHAT_ID=
+```
+
+Never hardcode the bot token.
+
+After the daily analysis finishes, send:
+
+1. Run summary
+2. Strong Buy candidates
+3. Sell/Risk alerts for my holdings
+4. Watchlist candidates if there are no Strong Buy signals
+5. Any data quality or download issues
+
+Keep Telegram messages short and readable.
+
+If there are too many signals, send only the top 10 Strong Buy and top 10 Sell/Risk alerts, then mention that full CSV is saved locally.
+
+Message format example:
+
+```text
+📊 Daily Stock Signal Summary
+
+Markets analyzed: Malaysia, US
+Stocks analyzed: 85
+Strategies used: Supertrend, EMA, Donchian, ATR, VWAP, MACD
+Run time: 4 min 12 sec
+
+🔥 Strong Buy Candidates
+1. NVDA | Supertrend | Score 82 | Signal date: 2026-07-03
+2. AAPL | EMA_Crossover | Score 76 | Signal date: 2026-07-03
+
+⚠️ Sell / Risk Alerts For Holdings
+1. 1155.KL | SELL from Supertrend and MACD
+2. AAPL | Risk Alert: drawdown exceeded threshold
+
+No automatic trades were placed. Review manually in Moomoo.
+```
+
+## 9. Daily scheduler
+
+Add a scheduler option.
+
+The program should support both:
+
+### Manual run
+
+```bash
+python main.py analyze
+```
+
+### Bot run
+
+```bash
+python main.py bot
+```
+
+### Scheduled daily run
+
+```bash
+python main.py schedule
+```
+
+For scheduling, use either:
+
+* APScheduler inside Python
+* or provide instructions for Windows Task Scheduler / cron
+
+Since Malaysia and US markets close at different times, allow configurable schedule times.
+
+In `.env` or `config.py`:
+
+```text
+RUN_MALAYSIA_AFTER_CLOSE_TIME=18:30
+RUN_US_AFTER_CLOSE_TIME=06:30
+TIMEZONE=Asia/Kuala_Lumpur
+```
+
+The bot should be able to analyze both markets in one daily run, but design it so Malaysia and US schedules can be separated later.
+
+## 10. Cache price data
+
+Add data caching to avoid slow repeated yfinance downloads.
+
+Cache path:
+
+```text
+data/cache/ohlcv/
+```
+
+Cache filename example:
+
+```text
+AAPL_2021-01-01_2026-07-03.csv
+1155_KL_2021-01-01_2026-07-03.csv
+```
+
+Add config:
+
+```python
+USE_CACHE = True
+CACHE_EXPIRY_DAYS = 1
+REFRESH_DATA = False
+```
+
+Behavior:
+
+* If cache exists and is fresh, load from cache.
+* If cache is missing or stale, download from yfinance.
+* If download fails but old cache exists, optionally use stale cache and mark warning.
+* Log all cache hits and misses.
+
+## 11. Project structure
+
+Create this new folder structure:
+
+```text
+telegram_stock_signal_bot/
+    main.py
+    config.py
+    requirements.txt
+    README.md
+    .env.example
+    src/
+        __init__.py
+        data_loader.py
+        universe.py
+        validation.py
+        indicators.py
+        backtest.py
+        signal_engine.py
+        signal_scoring.py
+        holdings.py
+        telegram_bot.py
+        scheduler.py
+        storage.py
+        utils.py
+    data/
+        universe/
+            malaysia_watchlist.csv
+            us_watchlist.csv
+        cache/
+            ohlcv/
+        state/
+    outputs/
+    logs/
+    tests/
+        test_signal_scoring.py
+        test_holdings.py
+        test_decision_labels.py
+        test_data_cache.py
+```
+
+Reuse useful logic from the old files, especially:
+
+* data loading
+* OHLCV validation
+* selected technical indicators
+* backtest engine
+* reliability warning logic
+
+Do not copy unnecessary report-generation and chart-generation code.
+
+## 12. Main CLI design
+
+Implement a clean CLI:
+
+```bash
+python main.py analyze
+python main.py bot
+python main.py schedule
+python main.py holdings list
+python main.py holdings add AAPL US 10 190.50
+python main.py holdings remove AAPL
+python main.py signals
+```
+
+Optional arguments:
+
+```bash
+--markets Malaysia US
+--strategies Supertrend MACD VWAP
+--refresh-data
+--no-cache
+--top-n 10
+--send-telegram
+--dry-run
+```
+
+Examples:
+
+```bash
+python main.py analyze --markets Malaysia US --send-telegram
+python main.py analyze --markets US --strategies Supertrend MACD VWAP --top-n 5
+python main.py holdings add AAPL US 10 190.50
+python main.py bot
+```
+
+## 13. Signal scoring
+
+Create a scoring system from 0 to 100.
+
+Suggested components:
+
+```text
+latest_signal_score
+trade_count_score
+return_score
+excess_return_score
+sharpe_score
+drawdown_score
+win_rate_score
+profit_factor_score
+data_quality_score
+holding_risk_score
+```
+
+The scoring does not need to be perfect, but it must be transparent.
+
+Save score breakdown in `outputs/latest_signals.csv`.
+
+Create function:
+
+```python
+score_signal(row, data_quality_row=None, holding=None)
+```
+
+Create function:
+
+```python
+label_signal(row, score, holding=None)
+```
+
+## 14. Holdings-specific analysis
+
+For every holding, calculate:
+
+```text
+current_price
+average_price
+unrealized_return
+latest_signal_by_strategy
+number_of_buy_signals
+number_of_sell_signals
+strongest_label
+alert_reason
+```
+
+Save to:
+
+```text
+outputs/holdings_alerts.csv
+```
+
+Telegram should prioritize holdings alerts over new buy ideas.
+
+## 15. Moomoo use case
+
+Because I will trade manually in Moomoo:
+
+* Do not implement auto-trading.
+* Do not connect to Moomoo API unless I ask later.
+* The bot only sends decision-support alerts.
+* All messages should remind me to review manually before placing orders.
+* Use MY and US tickers only.
+
+## 16. News integration placeholder
+
+Prepare for future news integration but do not make it mandatory now.
+
+Create optional placeholder:
+
+```python
+src/news_filter.py
+```
+
+The interface should be:
+
+```python
+collect_news(tickers, market)
+score_news(news_df)
+apply_news_filter(signals_df, news_df)
+```
+
+Default behavior:
+
+```python
+ENABLE_NEWS_FILTER = False
+```
+
+If enabled but not configured, log a warning and continue without news.
+
+## 17. Error handling
+
+The program should not crash completely because one ticker fails.
+
+For failed tickers:
+
+* log the error
+* add row to output warning summary
+* continue analysis
+* include failed tickers in Telegram summary
+
+Do not silently ignore failures.
+
+## 18. Security
+
+Do not commit real `.env`.
+
+Create:
+
+```text
+.env.example
+```
+
+with placeholders only.
+
+Store Telegram token and chat ID only in `.env`.
+
+Add `.gitignore` for:
+
+```text
+.env
+data/cache/
+data/state/
+outputs/
+logs/
+__pycache__/
+*.pyc
+```
+
+## 19. Tests
+
+Add pytest tests for:
+
+* holdings add/remove/update
+* signal scoring
+* signal labeling
+* Strong Buy requires enough evidence
+* Sell Alert triggers for held stock
+* cache load/save
+* failed ticker does not crash whole run
+* Telegram message formatting does not exceed reasonable length
+* Malaysia and US are the only default markets
+
+## 20. README
+
+Create a clear README explaining:
+
+* project purpose
+* setup steps
+* how to create Telegram bot token
+* how to get chat ID
+* how to configure `.env`
+* how to add holdings
+* how to run manual analysis
+* how to start bot mode
+* how to schedule daily analysis
+* how to edit watchlists
+* how outputs are saved
+* limitations and disclaimer
+
+Include these commands:
+
+```bash
+pip install -r requirements.txt
+cp .env.example .env
+python main.py holdings add AAPL US 10 190.50
+python main.py analyze --send-telegram
+python main.py bot
+python main.py schedule
+```
+
+## 21. Acceptance criteria
+
+After implementation, these must work:
+
+```bash
+python main.py analyze --markets Malaysia US --dry-run
+```
+
+```bash
+python main.py analyze --markets Malaysia US --send-telegram
+```
+
+```bash
+python main.py holdings add AAPL US 10 190.50
+```
+
+```bash
+python main.py holdings list
+```
+
+```bash
+python main.py bot
+```
+
+The program must:
+
+* create the new project folder
+* analyze only Malaysia and US by default
+* avoid old full report generation
+* clear old daily outputs safely
+* generate latest signal CSV
+* generate strong signal CSV
+* generate holdings alert CSV
+* send Telegram summary after analysis if enabled
+* allow Telegram commands to manage holdings
+* not auto-trade
+* not crash because one ticker fails
+* use cache to reduce runtime
+* keep the code modular and readable
+
+Final response should summarize:
+
+* new folder created
+* files created
+* files copied/adapted from old project
+* how to configure Telegram
+* how to run analysis
+* how to add holdings
+* how to schedule daily messages
+* what limitations remain
