@@ -1,0 +1,810 @@
+2026-07-03 15:57:54,608 | INFO | src.signal_engine | Starting analysis for markets=['Malaysia', 'US'] strategies=['Supertrend', 'EMA_Crossover', 'Donchian_Channel', 'ATR_Breakout', 'VWAP', 'MACD']
+2026-07-03 15:57:54,726 | INFO | src.data_loader | Using dry-run synthetic data for 1155.KL
+2026-07-03 15:57:54,920 | INFO | src.data_loader | Using dry-run synthetic data for 1023.KL
+2026-07-03 15:57:55,137 | INFO | src.data_loader | Using dry-run synthetic data for 5347.KL
+2026-07-03 15:57:55,385 | INFO | src.data_loader | Using dry-run synthetic data for 6947.KL
+2026-07-03 15:57:55,606 | INFO | src.data_loader | Using dry-run synthetic data for AAPL
+2026-07-03 15:57:55,815 | INFO | src.data_loader | Using dry-run synthetic data for MSFT
+2026-07-03 15:57:56,013 | INFO | src.data_loader | Using dry-run synthetic data for NVDA
+2026-07-03 15:57:56,207 | INFO | src.data_loader | Using dry-run synthetic data for AMZN
+2026-07-03 15:57:56,448 | INFO | src.signal_engine | Analysis finished in 1.82 seconds
+2026-07-03 16:11:17,307 | INFO | src.signal_engine | Starting analysis for markets=['Malaysia', 'US'] strategies=['Supertrend', 'EMA_Crossover', 'Donchian_Channel', 'ATR_Breakout', 'VWAP', 'MACD']
+2026-07-03 16:11:17,433 | INFO | src.data_loader | Using dry-run synthetic data for 1155.KL
+2026-07-03 16:11:17,687 | INFO | src.data_loader | Using dry-run synthetic data for 1023.KL
+2026-07-03 16:11:17,930 | INFO | src.data_loader | Using dry-run synthetic data for 5347.KL
+2026-07-03 16:11:18,152 | INFO | src.data_loader | Using dry-run synthetic data for 6947.KL
+2026-07-03 16:11:18,366 | INFO | src.data_loader | Using dry-run synthetic data for AAPL
+2026-07-03 16:11:18,614 | INFO | src.data_loader | Using dry-run synthetic data for MSFT
+2026-07-03 16:11:18,895 | INFO | src.data_loader | Using dry-run synthetic data for NVDA
+2026-07-03 16:11:19,128 | INFO | src.data_loader | Using dry-run synthetic data for AMZN
+2026-07-03 16:11:19,444 | INFO | src.signal_engine | Analysis finished in 2.12 seconds
+2026-07-03 16:12:20,521 | INFO | src.signal_engine | Starting analysis for markets=['Malaysia', 'US'] strategies=['Supertrend', 'EMA_Crossover', 'Donchian_Channel', 'ATR_Breakout', 'VWAP', 'MACD']
+2026-07-03 16:12:20,656 | INFO | src.data_loader | Using dry-run synthetic data for 1155.KL
+2026-07-03 16:12:20,915 | INFO | src.data_loader | Using dry-run synthetic data for 1023.KL
+2026-07-03 16:12:21,166 | INFO | src.data_loader | Using dry-run synthetic data for 5347.KL
+2026-07-03 16:12:21,472 | INFO | src.data_loader | Using dry-run synthetic data for 6947.KL
+2026-07-03 16:12:21,711 | INFO | src.data_loader | Using dry-run synthetic data for AAPL
+2026-07-03 16:12:22,009 | INFO | src.data_loader | Using dry-run synthetic data for MSFT
+2026-07-03 16:12:22,320 | INFO | src.data_loader | Using dry-run synthetic data for NVDA
+2026-07-03 16:12:22,601 | INFO | src.data_loader | Using dry-run synthetic data for AMZN
+2026-07-03 16:12:30,269 | INFO | src.signal_engine | Analysis finished in 2.40 seconds
+2026-07-03 16:13:10,993 | INFO | src.signal_engine | Starting analysis for markets=['Malaysia', 'US'] strategies=['Supertrend', 'EMA_Crossover', 'Donchian_Channel', 'ATR_Breakout', 'VWAP', 'MACD']
+2026-07-03 16:13:11,111 | INFO | src.data_loader | Cache miss for 1155.KL
+2026-07-03 16:13:17,397 | INFO | src.data_loader | Cache miss for 1023.KL
+2026-07-03 16:13:18,258 | INFO | src.data_loader | Cache miss for 5347.KL
+2026-07-03 16:13:19,149 | INFO | src.data_loader | Cache miss for 6947.KL
+2026-07-03 16:13:19,877 | INFO | src.data_loader | Cache miss for AAPL
+2026-07-03 16:13:20,649 | INFO | src.data_loader | Cache miss for MSFT
+2026-07-03 16:13:21,480 | INFO | src.data_loader | Cache miss for NVDA
+2026-07-03 16:13:22,336 | INFO | src.data_loader | Cache miss for AMZN
+2026-07-03 16:13:28,357 | INFO | src.signal_engine | Analysis finished in 12.13 seconds
+2026-07-03 16:23:25,761 | INFO | src.signal_engine | Starting analysis for markets=['Malaysia', 'US'] strategies=['Supertrend', 'EMA_Crossover', 'Donchian_Channel', 'ATR_Breakout', 'VWAP', 'MACD']
+2026-07-03 16:23:25,868 | INFO | src.data_loader | Using dry-run synthetic data for 1155.KL
+2026-07-03 16:23:26,071 | INFO | src.data_loader | Using dry-run synthetic data for 1295.KL
+2026-07-03 16:23:26,336 | INFO | src.data_loader | Using dry-run synthetic data for 5347.KL
+2026-07-03 16:23:26,509 | INFO | src.data_loader | Using dry-run synthetic data for 1023.KL
+2026-07-03 16:23:26,775 | INFO | src.data_loader | Using dry-run synthetic data for 5225.KL
+2026-07-03 16:23:26,990 | INFO | src.data_loader | Using dry-run synthetic data for 8869.KL
+2026-07-03 16:23:27,234 | INFO | src.data_loader | Using dry-run synthetic data for 5819.KL
+2026-07-03 16:23:27,447 | INFO | src.data_loader | Using dry-run synthetic data for 5285.KL
+2026-07-03 16:23:27,616 | INFO | src.data_loader | Using dry-run synthetic data for 6742.KL
+2026-07-03 16:23:27,811 | INFO | src.data_loader | Using dry-run synthetic data for 1066.KL
+2026-07-03 16:23:28,011 | INFO | src.data_loader | Using dry-run synthetic data for 6033.KL
+2026-07-03 16:23:28,225 | INFO | src.data_loader | Using dry-run synthetic data for 5211.KL
+2026-07-03 16:23:28,419 | INFO | src.data_loader | Using dry-run synthetic data for 3816.KL
+2026-07-03 16:23:28,589 | INFO | src.data_loader | Using dry-run synthetic data for 5183.KL
+2026-07-03 16:23:28,778 | INFO | src.data_loader | Using dry-run synthetic data for 6947.KL
+2026-07-03 16:23:28,994 | INFO | src.data_loader | Using dry-run synthetic data for 5326.KL
+2026-07-03 16:23:29,188 | INFO | src.data_loader | Using dry-run synthetic data for 4863.KL
+2026-07-03 16:23:29,384 | INFO | src.data_loader | Using dry-run synthetic data for 6012.KL
+2026-07-03 16:23:29,548 | INFO | src.data_loader | Using dry-run synthetic data for 1961.KL
+2026-07-03 16:23:29,708 | INFO | src.data_loader | Using dry-run synthetic data for 5398.KL
+2026-07-03 16:23:29,920 | INFO | src.data_loader | Using dry-run synthetic data for 4677.KL
+2026-07-03 16:23:30,128 | INFO | src.data_loader | Using dry-run synthetic data for 2445.KL
+2026-07-03 16:23:30,353 | INFO | src.data_loader | Using dry-run synthetic data for 4707.KL
+2026-07-03 16:23:30,527 | INFO | src.data_loader | Using dry-run synthetic data for 5555.KL
+2026-07-03 16:23:30,720 | INFO | src.data_loader | Using dry-run synthetic data for 1015.KL
+2026-07-03 16:23:30,920 | INFO | src.data_loader | Using dry-run synthetic data for 5249.KL
+2026-07-03 16:23:31,126 | INFO | src.data_loader | Using dry-run synthetic data for 1082.KL
+2026-07-03 16:23:31,326 | INFO | src.data_loader | Using dry-run synthetic data for 2089.KL
+2026-07-03 16:23:31,514 | INFO | src.data_loader | Using dry-run synthetic data for 5246.KL
+2026-07-03 16:23:31,696 | INFO | src.data_loader | Using dry-run synthetic data for 5681.KL
+2026-07-03 16:23:31,879 | INFO | src.data_loader | Using dry-run synthetic data for 6888.KL
+2026-07-03 16:23:32,047 | INFO | src.data_loader | Using dry-run synthetic data for 5235SS.KL
+2026-07-03 16:23:32,231 | INFO | src.data_loader | Using dry-run synthetic data for 5296.KL
+2026-07-03 16:23:32,414 | INFO | src.data_loader | Using dry-run synthetic data for 0097.KL
+2026-07-03 16:23:32,601 | INFO | src.data_loader | Using dry-run synthetic data for 4197.KL
+2026-07-03 16:23:32,761 | INFO | src.data_loader | Using dry-run synthetic data for 7084.KL
+2026-07-03 16:23:32,939 | INFO | src.data_loader | Using dry-run synthetic data for 5878.KL
+2026-07-03 16:23:33,103 | INFO | src.data_loader | Using dry-run synthetic data for 4065.KL
+2026-07-03 16:23:33,282 | INFO | src.data_loader | Using dry-run synthetic data for 5227.KL
+2026-07-03 16:23:33,456 | INFO | src.data_loader | Using dry-run synthetic data for 5031.KL
+2026-07-03 16:23:33,617 | INFO | src.data_loader | Using dry-run synthetic data for 4715.KL
+2026-07-03 16:23:33,787 | INFO | src.data_loader | Using dry-run synthetic data for 7277.KL
+2026-07-03 16:23:33,961 | INFO | src.data_loader | Using dry-run synthetic data for 3689.KL
+2026-07-03 16:23:34,128 | INFO | src.data_loader | Using dry-run synthetic data for 5263.KL
+2026-07-03 16:23:34,323 | INFO | src.data_loader | Using dry-run synthetic data for 3867.KL
+2026-07-03 16:23:34,506 | INFO | src.data_loader | Using dry-run synthetic data for 5288.KL
+2026-07-03 16:23:34,665 | INFO | src.data_loader | Using dry-run synthetic data for 0128.KL
+2026-07-03 16:23:34,846 | INFO | src.data_loader | Using dry-run synthetic data for 3794.KL
+2026-07-03 16:23:35,023 | INFO | src.data_loader | Using dry-run synthetic data for 0166.KL
+2026-07-03 16:23:35,228 | INFO | src.data_loader | Using dry-run synthetic data for 9601.KL
+2026-07-03 16:23:35,417 | INFO | src.data_loader | Using dry-run synthetic data for NVDA
+2026-07-03 16:23:35,593 | INFO | src.data_loader | Using dry-run synthetic data for AAPL
+2026-07-03 16:23:35,773 | INFO | src.data_loader | Using dry-run synthetic data for GOOG
+2026-07-03 16:23:35,949 | INFO | src.data_loader | Using dry-run synthetic data for MSFT
+2026-07-03 16:23:36,122 | INFO | src.data_loader | Using dry-run synthetic data for AMZN
+2026-07-03 16:23:36,288 | INFO | src.data_loader | Using dry-run synthetic data for AVGO
+2026-07-03 16:23:36,461 | INFO | src.data_loader | Using dry-run synthetic data for META
+2026-07-03 16:23:36,658 | INFO | src.data_loader | Using dry-run synthetic data for TSLA
+2026-07-03 16:23:36,835 | INFO | src.data_loader | Using dry-run synthetic data for MU
+2026-07-03 16:23:37,022 | INFO | src.data_loader | Using dry-run synthetic data for BRK-B
+2026-07-03 16:23:37,203 | INFO | src.data_loader | Using dry-run synthetic data for LLY
+2026-07-03 16:23:37,376 | INFO | src.data_loader | Using dry-run synthetic data for JPM
+2026-07-03 16:23:37,535 | INFO | src.data_loader | Using dry-run synthetic data for WMT
+2026-07-03 16:23:37,704 | INFO | src.data_loader | Using dry-run synthetic data for AMD
+2026-07-03 16:23:37,878 | INFO | src.data_loader | Using dry-run synthetic data for V
+2026-07-03 16:23:38,044 | INFO | src.data_loader | Using dry-run synthetic data for JNJ
+2026-07-03 16:23:38,219 | INFO | src.data_loader | Using dry-run synthetic data for INTC
+2026-07-03 16:23:38,394 | INFO | src.data_loader | Using dry-run synthetic data for XOM
+2026-07-03 16:23:38,577 | INFO | src.data_loader | Using dry-run synthetic data for AMAT
+2026-07-03 16:23:38,764 | INFO | src.data_loader | Using dry-run synthetic data for MA
+2026-07-03 16:23:38,930 | INFO | src.data_loader | Using dry-run synthetic data for ABBV
+2026-07-03 16:23:39,093 | INFO | src.data_loader | Using dry-run synthetic data for CSCO
+2026-07-03 16:23:39,285 | INFO | src.data_loader | Using dry-run synthetic data for CAT
+2026-07-03 16:23:39,455 | INFO | src.data_loader | Using dry-run synthetic data for LRCX
+2026-07-03 16:23:39,638 | INFO | src.data_loader | Using dry-run synthetic data for COST
+2026-07-03 16:23:39,830 | INFO | src.data_loader | Using dry-run synthetic data for BAC
+2026-07-03 16:23:40,048 | INFO | src.data_loader | Using dry-run synthetic data for ORCL
+2026-07-03 16:23:40,229 | INFO | src.data_loader | Using dry-run synthetic data for GE
+2026-07-03 16:23:40,390 | INFO | src.data_loader | Using dry-run synthetic data for UNH
+2026-07-03 16:23:40,554 | INFO | src.data_loader | Using dry-run synthetic data for KO
+2026-07-03 16:23:40,749 | INFO | src.data_loader | Using dry-run synthetic data for HD
+2026-07-03 16:23:40,935 | INFO | src.data_loader | Using dry-run synthetic data for PG
+2026-07-03 16:23:41,104 | INFO | src.data_loader | Using dry-run synthetic data for MS
+2026-07-03 16:23:41,283 | INFO | src.data_loader | Using dry-run synthetic data for CVX
+2026-07-03 16:23:41,458 | INFO | src.data_loader | Using dry-run synthetic data for NFLX
+2026-07-03 16:23:41,635 | INFO | src.data_loader | Using dry-run synthetic data for MRK
+2026-07-03 16:23:41,796 | INFO | src.data_loader | Using dry-run synthetic data for PLTR
+2026-07-03 16:23:41,983 | INFO | src.data_loader | Using dry-run synthetic data for KLAC
+2026-07-03 16:23:42,156 | INFO | src.data_loader | Using dry-run synthetic data for GS
+2026-07-03 16:23:42,318 | INFO | src.data_loader | Using dry-run synthetic data for GEV
+2026-07-03 16:23:42,535 | INFO | src.data_loader | Using dry-run synthetic data for PM
+2026-07-03 16:23:42,757 | INFO | src.data_loader | Using dry-run synthetic data for PANW
+2026-07-03 16:23:42,979 | INFO | src.data_loader | Using dry-run synthetic data for IBM
+2026-07-03 16:23:43,218 | INFO | src.data_loader | Using dry-run synthetic data for RTX
+2026-07-03 16:23:43,428 | INFO | src.data_loader | Using dry-run synthetic data for TXN
+2026-07-03 16:23:43,595 | INFO | src.data_loader | Using dry-run synthetic data for WFC
+2026-07-03 16:23:43,757 | INFO | src.data_loader | Using dry-run synthetic data for SNDK
+2026-07-03 16:23:43,989 | INFO | src.data_loader | Using dry-run synthetic data for DELL
+2026-07-03 16:23:44,178 | INFO | src.data_loader | Using dry-run synthetic data for AXP
+2026-07-03 16:23:44,373 | INFO | src.data_loader | Using dry-run synthetic data for C
+2026-07-03 16:23:51,013 | INFO | src.signal_engine | Analysis finished in 18.86 seconds
+2026-07-03 16:24:04,849 | INFO | src.signal_engine | Starting analysis for markets=['Malaysia', 'US'] strategies=['Supertrend', 'EMA_Crossover', 'Donchian_Channel', 'ATR_Breakout', 'VWAP', 'MACD']
+2026-07-03 16:24:04,955 | INFO | src.data_loader | Cache hit for 1155.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\1155_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:24:05,499 | INFO | src.data_loader | Cache miss for 1295.KL
+2026-07-03 16:24:08,337 | INFO | src.data_loader | Cache hit for 5347.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\5347_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:24:09,081 | INFO | src.data_loader | Cache hit for 1023.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\1023_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:24:09,972 | INFO | src.data_loader | Cache miss for 5225.KL
+2026-07-03 16:24:11,162 | INFO | src.data_loader | Cache miss for 8869.KL
+2026-07-03 16:24:12,354 | INFO | src.data_loader | Cache miss for 5819.KL
+2026-07-03 16:24:13,418 | INFO | src.data_loader | Cache miss for 5285.KL
+2026-07-03 16:24:14,421 | INFO | src.data_loader | Cache miss for 6742.KL
+2026-07-03 16:24:15,423 | INFO | src.data_loader | Cache miss for 1066.KL
+2026-07-03 16:24:16,831 | INFO | src.data_loader | Cache miss for 6033.KL
+2026-07-03 16:24:19,888 | INFO | src.data_loader | Cache miss for 5211.KL
+2026-07-03 16:24:22,009 | INFO | src.data_loader | Cache miss for 3816.KL
+2026-07-03 16:24:23,726 | INFO | src.data_loader | Cache miss for 5183.KL
+2026-07-03 16:24:25,185 | INFO | src.data_loader | Cache hit for 6947.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\6947_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:24:26,542 | INFO | src.data_loader | Cache miss for 5326.KL
+2026-07-03 16:24:27,172 | INFO | src.data_loader | Cache miss for 4863.KL
+2026-07-03 16:24:28,544 | INFO | src.data_loader | Cache miss for 6012.KL
+2026-07-03 16:24:29,788 | INFO | src.data_loader | Cache miss for 1961.KL
+2026-07-03 16:24:30,970 | INFO | src.data_loader | Cache miss for 5398.KL
+2026-07-03 16:24:32,365 | INFO | src.data_loader | Cache miss for 4677.KL
+2026-07-03 16:24:33,607 | INFO | src.data_loader | Cache miss for 2445.KL
+2026-07-03 16:24:34,867 | INFO | src.data_loader | Cache miss for 4707.KL
+2026-07-03 16:24:36,003 | INFO | src.data_loader | Cache miss for 5555.KL
+2026-07-03 16:24:36,307 | INFO | src.data_loader | Cache miss for 1015.KL
+2026-07-03 16:24:37,457 | INFO | src.data_loader | Cache miss for 5249.KL
+2026-07-03 16:24:38,589 | INFO | src.data_loader | Cache miss for 1082.KL
+2026-07-03 16:24:39,653 | INFO | src.data_loader | Cache miss for 2089.KL
+2026-07-03 16:24:40,809 | INFO | src.data_loader | Cache miss for 5246.KL
+2026-07-03 16:24:41,890 | INFO | src.data_loader | Cache miss for 5681.KL
+2026-07-03 16:24:43,095 | INFO | src.data_loader | Cache miss for 6888.KL
+2026-07-03 16:24:44,267 | INFO | src.data_loader | Cache miss for 5235SS.KL
+2026-07-03 16:24:45,694 | INFO | src.data_loader | Cache miss for 5296.KL
+2026-07-03 16:24:47,072 | INFO | src.data_loader | Cache miss for 0097.KL
+2026-07-03 16:24:48,469 | INFO | src.data_loader | Cache miss for 4197.KL
+2026-07-03 16:24:49,665 | INFO | src.data_loader | Cache miss for 7084.KL
+2026-07-03 16:24:51,114 | INFO | src.data_loader | Cache miss for 5878.KL
+2026-07-03 16:24:52,248 | INFO | src.data_loader | Cache miss for 4065.KL
+2026-07-03 16:24:53,511 | INFO | src.data_loader | Cache miss for 5227.KL
+2026-07-03 16:24:55,283 | INFO | src.data_loader | Cache miss for 5031.KL
+2026-07-03 16:24:56,720 | INFO | src.data_loader | Cache miss for 4715.KL
+2026-07-03 16:24:58,108 | INFO | src.data_loader | Cache miss for 7277.KL
+2026-07-03 16:24:59,636 | INFO | src.data_loader | Cache miss for 3689.KL
+2026-07-03 16:25:01,057 | INFO | src.data_loader | Cache miss for 5263.KL
+2026-07-03 16:25:02,643 | INFO | src.data_loader | Cache miss for 3867.KL
+2026-07-03 16:25:04,275 | INFO | src.data_loader | Cache miss for 5288.KL
+2026-07-03 16:25:05,702 | INFO | src.data_loader | Cache miss for 0128.KL
+2026-07-03 16:25:07,485 | INFO | src.data_loader | Cache miss for 3794.KL
+2026-07-03 16:25:09,220 | INFO | src.data_loader | Cache miss for 0166.KL
+2026-07-03 16:25:10,389 | INFO | src.data_loader | Cache miss for 9601.KL
+2026-07-03 16:25:11,765 | INFO | src.data_loader | Cache hit for NVDA: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\NVDA_2021-01-01_2026-07-03.csv
+2026-07-03 16:25:12,727 | INFO | src.data_loader | Cache hit for AAPL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\AAPL_2021-01-01_2026-07-03.csv
+2026-07-03 16:25:13,621 | INFO | src.data_loader | Cache miss for GOOG
+2026-07-03 16:25:15,079 | INFO | src.data_loader | Cache hit for MSFT: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\MSFT_2021-01-01_2026-07-03.csv
+2026-07-03 16:25:16,043 | INFO | src.data_loader | Cache hit for AMZN: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\AMZN_2021-01-01_2026-07-03.csv
+2026-07-03 16:25:17,034 | INFO | src.data_loader | Cache miss for AVGO
+2026-07-03 16:25:18,585 | INFO | src.data_loader | Cache miss for META
+2026-07-03 16:25:20,170 | INFO | src.data_loader | Cache miss for TSLA
+2026-07-03 16:25:21,358 | INFO | src.data_loader | Cache miss for MU
+2026-07-03 16:25:22,660 | INFO | src.data_loader | Cache miss for BRK-B
+2026-07-03 16:25:23,936 | INFO | src.data_loader | Cache miss for LLY
+2026-07-03 16:25:25,423 | INFO | src.data_loader | Cache miss for JPM
+2026-07-03 16:25:26,800 | INFO | src.data_loader | Cache miss for WMT
+2026-07-03 16:25:28,149 | INFO | src.data_loader | Cache miss for AMD
+2026-07-03 16:25:29,503 | INFO | src.data_loader | Cache miss for V
+2026-07-03 16:25:30,677 | INFO | src.data_loader | Cache miss for JNJ
+2026-07-03 16:25:32,248 | INFO | src.data_loader | Cache miss for INTC
+2026-07-03 16:25:33,498 | INFO | src.data_loader | Cache miss for XOM
+2026-07-03 16:25:34,798 | INFO | src.data_loader | Cache miss for AMAT
+2026-07-03 16:25:36,028 | INFO | src.data_loader | Cache miss for MA
+2026-07-03 16:25:37,115 | INFO | src.data_loader | Cache miss for ABBV
+2026-07-03 16:25:38,272 | INFO | src.data_loader | Cache miss for CSCO
+2026-07-03 16:25:39,320 | INFO | src.data_loader | Cache miss for CAT
+2026-07-03 16:25:40,392 | INFO | src.data_loader | Cache miss for LRCX
+2026-07-03 16:25:41,504 | INFO | src.data_loader | Cache miss for COST
+2026-07-03 16:25:42,691 | INFO | src.data_loader | Cache miss for BAC
+2026-07-03 16:25:43,743 | INFO | src.data_loader | Cache miss for ORCL
+2026-07-03 16:25:44,820 | INFO | src.data_loader | Cache miss for GE
+2026-07-03 16:25:45,954 | INFO | src.data_loader | Cache miss for UNH
+2026-07-03 16:25:47,127 | INFO | src.data_loader | Cache miss for KO
+2026-07-03 16:25:48,307 | INFO | src.data_loader | Cache miss for HD
+2026-07-03 16:25:49,480 | INFO | src.data_loader | Cache miss for PG
+2026-07-03 16:25:50,639 | INFO | src.data_loader | Cache miss for MS
+2026-07-03 16:25:51,742 | INFO | src.data_loader | Cache miss for CVX
+2026-07-03 16:25:52,874 | INFO | src.data_loader | Cache miss for NFLX
+2026-07-03 16:25:54,000 | INFO | src.data_loader | Cache miss for MRK
+2026-07-03 16:25:55,181 | INFO | src.data_loader | Cache miss for PLTR
+2026-07-03 16:25:56,288 | INFO | src.data_loader | Cache miss for KLAC
+2026-07-03 16:25:57,412 | INFO | src.data_loader | Cache miss for GS
+2026-07-03 16:25:58,500 | INFO | src.data_loader | Cache miss for GEV
+2026-07-03 16:25:59,131 | INFO | src.data_loader | Cache miss for PM
+2026-07-03 16:26:00,303 | INFO | src.data_loader | Cache miss for PANW
+2026-07-03 16:26:01,764 | INFO | src.data_loader | Cache miss for IBM
+2026-07-03 16:26:03,277 | INFO | src.data_loader | Cache miss for RTX
+2026-07-03 16:26:04,566 | INFO | src.data_loader | Cache miss for TXN
+2026-07-03 16:26:06,095 | INFO | src.data_loader | Cache miss for WFC
+2026-07-03 16:26:07,427 | INFO | src.data_loader | Cache miss for SNDK
+2026-07-03 16:26:07,993 | INFO | src.data_loader | Cache miss for DELL
+2026-07-03 16:26:09,031 | INFO | src.data_loader | Cache miss for AXP
+2026-07-03 16:26:09,968 | INFO | src.data_loader | Cache miss for C
+2026-07-03 16:26:15,973 | INFO | src.signal_engine | Analysis finished in 126.05 seconds
+2026-07-03 16:40:28,431 | INFO | src.signal_engine | Starting analysis for markets=['Malaysia', 'US'] strategies=['Supertrend', 'EMA_Crossover', 'Donchian_Channel', 'ATR_Breakout', 'VWAP', 'MACD']
+2026-07-03 16:40:28,534 | INFO | src.data_loader | Cache hit for 1155.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\1155_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:40:29,072 | INFO | src.data_loader | Cache hit for 1295.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\1295_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:40:29,723 | INFO | src.data_loader | Cache hit for 5347.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\5347_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:40:30,342 | INFO | src.data_loader | Cache hit for 1023.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\1023_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:40:30,859 | INFO | src.data_loader | Cache hit for 5225.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\5225_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:40:31,522 | INFO | src.data_loader | Cache hit for 8869.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\8869_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:40:32,094 | INFO | src.data_loader | Cache hit for 5819.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\5819_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:40:32,600 | INFO | src.data_loader | Cache hit for 5285.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\5285_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:40:33,069 | INFO | src.data_loader | Cache hit for 6742.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\6742_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:40:33,553 | INFO | src.data_loader | Cache hit for 1066.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\1066_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:40:34,028 | INFO | src.data_loader | Cache hit for 6033.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\6033_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:40:34,534 | INFO | src.data_loader | Cache hit for 5211.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\5211_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:40:34,996 | INFO | src.data_loader | Cache hit for 3816.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\3816_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:40:35,596 | INFO | src.data_loader | Cache hit for 5183.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\5183_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:40:36,146 | INFO | src.data_loader | Cache hit for 6947.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\6947_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:40:36,620 | INFO | src.data_loader | Cache hit for 5326.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\5326_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:40:36,850 | INFO | src.data_loader | Cache hit for 4863.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\4863_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:40:37,406 | INFO | src.data_loader | Cache hit for 6012.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\6012_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:40:37,671 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8716092544:AAGwHQxmUmCf13SrjgJ9IJOewOXrVwfYTCI/getUpdates "HTTP/1.1 200 OK"
+2026-07-03 16:40:37,918 | INFO | src.data_loader | Cache hit for 1961.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\1961_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:40:38,385 | INFO | src.data_loader | Cache hit for 5398.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\5398_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:40:38,877 | INFO | src.data_loader | Cache hit for 4677.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\4677_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:40:39,374 | INFO | src.data_loader | Cache hit for 2445.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\2445_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:40:39,882 | INFO | src.data_loader | Cache hit for 4707.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\4707_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:40:40,409 | INFO | src.data_loader | Cache hit for 5555.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\5555_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:40:40,488 | INFO | src.data_loader | Cache hit for 1015.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\1015_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:40:40,955 | INFO | src.data_loader | Cache hit for 5249.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\5249_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:40:41,457 | INFO | src.data_loader | Cache hit for 1082.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\1082_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:40:41,927 | INFO | src.data_loader | Cache hit for 2089.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\2089_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:40:42,434 | INFO | src.data_loader | Cache hit for 5246.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\5246_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:40:42,903 | INFO | src.data_loader | Cache hit for 5681.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\5681_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:40:43,488 | INFO | src.data_loader | Cache hit for 6888.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\6888_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:40:43,979 | INFO | src.data_loader | Cache hit for 5235SS.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\5235SS_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:40:44,441 | INFO | src.data_loader | Cache hit for 5296.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\5296_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:40:44,911 | INFO | src.data_loader | Cache hit for 0097.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\0097_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:40:45,422 | INFO | src.data_loader | Cache hit for 4197.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\4197_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:40:45,905 | INFO | src.data_loader | Cache hit for 7084.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\7084_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:40:46,389 | INFO | src.data_loader | Cache hit for 5878.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\5878_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:40:46,862 | INFO | src.data_loader | Cache hit for 4065.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\4065_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:40:47,385 | INFO | src.data_loader | Cache hit for 5227.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\5227_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:40:47,854 | INFO | src.data_loader | Cache hit for 5031.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\5031_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:40:48,126 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8716092544:AAGwHQxmUmCf13SrjgJ9IJOewOXrVwfYTCI/getUpdates "HTTP/1.1 200 OK"
+2026-07-03 16:40:48,314 | INFO | src.data_loader | Cache hit for 4715.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\4715_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:40:48,791 | INFO | src.data_loader | Cache hit for 7277.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\7277_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:40:49,283 | INFO | src.data_loader | Cache hit for 3689.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\3689_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:40:49,802 | INFO | src.data_loader | Cache hit for 5263.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\5263_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:40:50,278 | INFO | src.data_loader | Cache hit for 3867.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\3867_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:40:50,947 | INFO | src.data_loader | Cache hit for 5288.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\5288_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:40:51,471 | INFO | src.data_loader | Cache hit for 0128.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\0128_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:40:51,985 | INFO | src.data_loader | Cache hit for 3794.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\3794_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:40:52,525 | INFO | src.data_loader | Cache hit for 0166.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\0166_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:40:53,052 | INFO | src.data_loader | Cache hit for 9601.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\9601_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:40:53,603 | INFO | src.data_loader | Cache hit for NVDA: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\NVDA_2021-01-01_2026-07-03.csv
+2026-07-03 16:40:54,185 | INFO | src.data_loader | Cache hit for AAPL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\AAPL_2021-01-01_2026-07-03.csv
+2026-07-03 16:40:54,759 | INFO | src.data_loader | Cache hit for GOOG: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\GOOG_2021-01-01_2026-07-03.csv
+2026-07-03 16:40:55,481 | INFO | src.data_loader | Cache hit for MSFT: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\MSFT_2021-01-01_2026-07-03.csv
+2026-07-03 16:40:56,018 | INFO | src.data_loader | Cache hit for AMZN: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\AMZN_2021-01-01_2026-07-03.csv
+2026-07-03 16:40:56,484 | INFO | src.data_loader | Cache hit for AVGO: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\AVGO_2021-01-01_2026-07-03.csv
+2026-07-03 16:40:56,973 | INFO | src.data_loader | Cache hit for META: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\META_2021-01-01_2026-07-03.csv
+2026-07-03 16:40:57,501 | INFO | src.data_loader | Cache hit for TSLA: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\TSLA_2021-01-01_2026-07-03.csv
+2026-07-03 16:40:58,002 | INFO | src.data_loader | Cache hit for MU: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\MU_2021-01-01_2026-07-03.csv
+2026-07-03 16:40:58,483 | INFO | src.data_loader | Cache hit for BRK-B: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\BRK_B_2021-01-01_2026-07-03.csv
+2026-07-03 16:40:58,632 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8716092544:AAGwHQxmUmCf13SrjgJ9IJOewOXrVwfYTCI/getUpdates "HTTP/1.1 200 OK"
+2026-07-03 16:40:58,969 | INFO | src.data_loader | Cache hit for LLY: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\LLY_2021-01-01_2026-07-03.csv
+2026-07-03 16:40:59,524 | INFO | src.data_loader | Cache hit for JPM: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\JPM_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:00,009 | INFO | src.data_loader | Cache hit for WMT: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\WMT_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:00,499 | INFO | src.data_loader | Cache hit for AMD: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\AMD_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:01,031 | INFO | src.data_loader | Cache hit for V: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\V_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:01,847 | INFO | src.data_loader | Cache hit for JNJ: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\JNJ_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:02,535 | INFO | src.data_loader | Cache hit for INTC: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\INTC_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:03,270 | INFO | src.data_loader | Cache hit for XOM: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\XOM_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:03,852 | INFO | src.data_loader | Cache hit for AMAT: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\AMAT_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:04,461 | INFO | src.data_loader | Cache hit for MA: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\MA_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:04,979 | INFO | src.data_loader | Cache hit for ABBV: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\ABBV_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:05,504 | INFO | src.data_loader | Cache hit for CSCO: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\CSCO_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:06,191 | INFO | src.data_loader | Cache hit for CAT: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\CAT_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:06,806 | INFO | src.data_loader | Cache hit for LRCX: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\LRCX_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:07,451 | INFO | src.data_loader | Cache hit for COST: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\COST_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:08,100 | INFO | src.data_loader | Cache hit for BAC: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\BAC_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:08,698 | INFO | src.data_loader | Cache hit for ORCL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\ORCL_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:09,139 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8716092544:AAGwHQxmUmCf13SrjgJ9IJOewOXrVwfYTCI/getUpdates "HTTP/1.1 200 OK"
+2026-07-03 16:41:09,327 | INFO | src.data_loader | Cache hit for GE: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\GE_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:09,926 | INFO | src.data_loader | Cache hit for UNH: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\UNH_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:10,494 | INFO | src.data_loader | Cache hit for KO: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\KO_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:11,080 | INFO | src.data_loader | Cache hit for HD: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\HD_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:11,670 | INFO | src.data_loader | Cache hit for PG: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\PG_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:12,270 | INFO | src.data_loader | Cache hit for MS: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\MS_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:12,916 | INFO | src.data_loader | Cache hit for CVX: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\CVX_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:13,566 | INFO | src.data_loader | Cache hit for NFLX: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\NFLX_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:14,345 | INFO | src.data_loader | Cache hit for MRK: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\MRK_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:14,997 | INFO | src.data_loader | Cache hit for PLTR: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\PLTR_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:15,616 | INFO | src.data_loader | Cache hit for KLAC: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\KLAC_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:16,248 | INFO | src.data_loader | Cache hit for GS: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\GS_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:16,847 | INFO | src.data_loader | Cache hit for GEV: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\GEV_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:17,114 | INFO | src.data_loader | Cache hit for PM: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\PM_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:17,634 | INFO | src.data_loader | Cache hit for PANW: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\PANW_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:18,170 | INFO | src.data_loader | Cache hit for IBM: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\IBM_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:18,704 | INFO | src.data_loader | Cache hit for RTX: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\RTX_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:19,211 | INFO | src.data_loader | Cache hit for TXN: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\TXN_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:19,607 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8716092544:AAGwHQxmUmCf13SrjgJ9IJOewOXrVwfYTCI/getUpdates "HTTP/1.1 200 OK"
+2026-07-03 16:41:19,745 | INFO | src.data_loader | Cache hit for WFC: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\WFC_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:20,282 | INFO | src.data_loader | Cache hit for SNDK: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\SNDK_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:20,484 | INFO | src.data_loader | Cache hit for DELL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\DELL_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:21,074 | INFO | src.data_loader | Cache hit for AXP: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\AXP_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:21,553 | INFO | src.data_loader | Cache hit for C: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\C_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:27,152 | INFO | src.signal_engine | Analysis finished in 53.68 seconds
+2026-07-03 16:41:28,296 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8716092544:AAGwHQxmUmCf13SrjgJ9IJOewOXrVwfYTCI/sendMessage "HTTP/1.1 200 OK"
+2026-07-03 16:41:29,778 | INFO | src.signal_engine | Starting analysis for markets=['Malaysia', 'US'] strategies=['Supertrend', 'EMA_Crossover', 'Donchian_Channel', 'ATR_Breakout', 'VWAP', 'MACD']
+2026-07-03 16:41:29,880 | INFO | src.data_loader | Cache hit for 1155.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\1155_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:30,013 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8716092544:AAGwHQxmUmCf13SrjgJ9IJOewOXrVwfYTCI/getUpdates "HTTP/1.1 200 OK"
+2026-07-03 16:41:30,385 | INFO | src.data_loader | Cache hit for 1295.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\1295_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:30,864 | INFO | src.data_loader | Cache hit for 5347.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\5347_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:31,480 | INFO | src.data_loader | Cache hit for 1023.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\1023_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:32,071 | INFO | src.data_loader | Cache hit for 5225.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\5225_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:32,567 | INFO | src.data_loader | Cache hit for 8869.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\8869_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:33,029 | INFO | src.data_loader | Cache hit for 5819.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\5819_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:33,511 | INFO | src.data_loader | Cache hit for 5285.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\5285_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:33,976 | INFO | src.data_loader | Cache hit for 6742.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\6742_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:34,560 | INFO | src.data_loader | Cache hit for 1066.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\1066_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:35,117 | INFO | src.data_loader | Cache hit for 6033.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\6033_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:35,627 | INFO | src.data_loader | Cache hit for 5211.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\5211_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:36,120 | INFO | src.data_loader | Cache hit for 3816.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\3816_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:36,594 | INFO | src.data_loader | Cache hit for 5183.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\5183_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:37,140 | INFO | src.data_loader | Cache hit for 6947.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\6947_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:37,618 | INFO | src.data_loader | Cache hit for 5326.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\5326_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:37,852 | INFO | src.data_loader | Cache hit for 4863.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\4863_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:38,341 | INFO | src.data_loader | Cache hit for 6012.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\6012_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:38,821 | INFO | src.data_loader | Cache hit for 1961.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\1961_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:39,347 | INFO | src.data_loader | Cache hit for 5398.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\5398_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:39,892 | INFO | src.data_loader | Cache hit for 4677.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\4677_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:40,273 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8716092544:AAGwHQxmUmCf13SrjgJ9IJOewOXrVwfYTCI/getUpdates "HTTP/1.1 200 OK"
+2026-07-03 16:41:40,384 | INFO | src.data_loader | Cache hit for 2445.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\2445_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:40,860 | INFO | src.data_loader | Cache hit for 4707.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\4707_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:41,352 | INFO | src.data_loader | Cache hit for 5555.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\5555_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:41,447 | INFO | src.data_loader | Cache hit for 1015.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\1015_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:41,944 | INFO | src.data_loader | Cache hit for 5249.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\5249_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:42,467 | INFO | src.data_loader | Cache hit for 1082.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\1082_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:42,944 | INFO | src.data_loader | Cache hit for 2089.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\2089_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:43,428 | INFO | src.data_loader | Cache hit for 5246.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\5246_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:43,919 | INFO | src.data_loader | Cache hit for 5681.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\5681_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:44,425 | INFO | src.data_loader | Cache hit for 6888.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\6888_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:44,908 | INFO | src.data_loader | Cache hit for 5235SS.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\5235SS_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:45,369 | INFO | src.data_loader | Cache hit for 5296.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\5296_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:45,872 | INFO | src.data_loader | Cache hit for 0097.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\0097_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:46,391 | INFO | src.data_loader | Cache hit for 4197.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\4197_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:46,868 | INFO | src.data_loader | Cache hit for 7084.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\7084_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:47,341 | INFO | src.data_loader | Cache hit for 5878.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\5878_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:47,819 | INFO | src.data_loader | Cache hit for 4065.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\4065_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:48,305 | INFO | src.data_loader | Cache hit for 5227.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\5227_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:48,760 | INFO | src.data_loader | Cache hit for 5031.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\5031_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:49,216 | INFO | src.data_loader | Cache hit for 4715.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\4715_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:49,689 | INFO | src.data_loader | Cache hit for 7277.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\7277_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:50,172 | INFO | src.data_loader | Cache hit for 3689.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\3689_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:50,544 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8716092544:AAGwHQxmUmCf13SrjgJ9IJOewOXrVwfYTCI/getUpdates "HTTP/1.1 200 OK"
+2026-07-03 16:41:50,655 | INFO | src.data_loader | Cache hit for 5263.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\5263_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:51,174 | INFO | src.data_loader | Cache hit for 3867.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\3867_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:51,664 | INFO | src.data_loader | Cache hit for 5288.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\5288_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:52,189 | INFO | src.data_loader | Cache hit for 0128.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\0128_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:52,749 | INFO | src.data_loader | Cache hit for 3794.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\3794_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:53,302 | INFO | src.data_loader | Cache hit for 0166.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\0166_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:53,793 | INFO | src.data_loader | Cache hit for 9601.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\9601_KL_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:54,367 | INFO | src.data_loader | Cache hit for NVDA: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\NVDA_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:54,919 | INFO | src.data_loader | Cache hit for AAPL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\AAPL_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:55,455 | INFO | src.data_loader | Cache hit for GOOG: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\GOOG_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:56,022 | INFO | src.data_loader | Cache hit for MSFT: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\MSFT_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:56,586 | INFO | src.data_loader | Cache hit for AMZN: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\AMZN_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:57,171 | INFO | src.data_loader | Cache hit for AVGO: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\AVGO_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:57,716 | INFO | src.data_loader | Cache hit for META: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\META_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:58,237 | INFO | src.data_loader | Cache hit for TSLA: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\TSLA_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:58,791 | INFO | src.data_loader | Cache hit for MU: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\MU_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:59,333 | INFO | src.data_loader | Cache hit for BRK-B: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\BRK_B_2021-01-01_2026-07-03.csv
+2026-07-03 16:41:59,851 | INFO | src.data_loader | Cache hit for LLY: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\LLY_2021-01-01_2026-07-03.csv
+2026-07-03 16:42:00,377 | INFO | src.data_loader | Cache hit for JPM: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\JPM_2021-01-01_2026-07-03.csv
+2026-07-03 16:42:00,813 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8716092544:AAGwHQxmUmCf13SrjgJ9IJOewOXrVwfYTCI/getUpdates "HTTP/1.1 200 OK"
+2026-07-03 16:42:00,881 | INFO | src.data_loader | Cache hit for WMT: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\WMT_2021-01-01_2026-07-03.csv
+2026-07-03 16:42:01,466 | INFO | src.data_loader | Cache hit for AMD: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\AMD_2021-01-01_2026-07-03.csv
+2026-07-03 16:42:02,073 | INFO | src.data_loader | Cache hit for V: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\V_2021-01-01_2026-07-03.csv
+2026-07-03 16:42:02,621 | INFO | src.data_loader | Cache hit for JNJ: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\JNJ_2021-01-01_2026-07-03.csv
+2026-07-03 16:42:03,135 | INFO | src.data_loader | Cache hit for INTC: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\INTC_2021-01-01_2026-07-03.csv
+2026-07-03 16:42:03,723 | INFO | src.data_loader | Cache hit for XOM: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\XOM_2021-01-01_2026-07-03.csv
+2026-07-03 16:42:04,279 | INFO | src.data_loader | Cache hit for AMAT: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\AMAT_2021-01-01_2026-07-03.csv
+2026-07-03 16:42:04,799 | INFO | src.data_loader | Cache hit for MA: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\MA_2021-01-01_2026-07-03.csv
+2026-07-03 16:42:05,307 | INFO | src.data_loader | Cache hit for ABBV: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\ABBV_2021-01-01_2026-07-03.csv
+2026-07-03 16:42:05,855 | INFO | src.data_loader | Cache hit for CSCO: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\CSCO_2021-01-01_2026-07-03.csv
+2026-07-03 16:42:06,415 | INFO | src.data_loader | Cache hit for CAT: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\CAT_2021-01-01_2026-07-03.csv
+2026-07-03 16:42:07,036 | INFO | src.data_loader | Cache hit for LRCX: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\LRCX_2021-01-01_2026-07-03.csv
+2026-07-03 16:42:07,584 | INFO | src.data_loader | Cache hit for COST: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\COST_2021-01-01_2026-07-03.csv
+2026-07-03 16:42:08,193 | INFO | src.data_loader | Cache hit for BAC: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\BAC_2021-01-01_2026-07-03.csv
+2026-07-03 16:42:08,772 | INFO | src.data_loader | Cache hit for ORCL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\ORCL_2021-01-01_2026-07-03.csv
+2026-07-03 16:42:09,353 | INFO | src.data_loader | Cache hit for GE: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\GE_2021-01-01_2026-07-03.csv
+2026-07-03 16:42:09,909 | INFO | src.data_loader | Cache hit for UNH: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\UNH_2021-01-01_2026-07-03.csv
+2026-07-03 16:42:10,490 | INFO | src.data_loader | Cache hit for KO: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\KO_2021-01-01_2026-07-03.csv
+2026-07-03 16:42:11,074 | INFO | src.data_loader | Cache hit for HD: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\HD_2021-01-01_2026-07-03.csv
+2026-07-03 16:42:11,119 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8716092544:AAGwHQxmUmCf13SrjgJ9IJOewOXrVwfYTCI/getUpdates "HTTP/1.1 200 OK"
+2026-07-03 16:42:11,650 | INFO | src.data_loader | Cache hit for PG: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\PG_2021-01-01_2026-07-03.csv
+2026-07-03 16:42:12,239 | INFO | src.data_loader | Cache hit for MS: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\MS_2021-01-01_2026-07-03.csv
+2026-07-03 16:42:12,751 | INFO | src.data_loader | Cache hit for CVX: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\CVX_2021-01-01_2026-07-03.csv
+2026-07-03 16:42:13,278 | INFO | src.data_loader | Cache hit for NFLX: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\NFLX_2021-01-01_2026-07-03.csv
+2026-07-03 16:42:13,777 | INFO | src.data_loader | Cache hit for MRK: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\MRK_2021-01-01_2026-07-03.csv
+2026-07-03 16:42:14,374 | INFO | src.data_loader | Cache hit for PLTR: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\PLTR_2021-01-01_2026-07-03.csv
+2026-07-03 16:42:14,900 | INFO | src.data_loader | Cache hit for KLAC: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\KLAC_2021-01-01_2026-07-03.csv
+2026-07-03 16:42:15,458 | INFO | src.data_loader | Cache hit for GS: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\GS_2021-01-01_2026-07-03.csv
+2026-07-03 16:42:15,969 | INFO | src.data_loader | Cache hit for GEV: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\GEV_2021-01-01_2026-07-03.csv
+2026-07-03 16:42:16,234 | INFO | src.data_loader | Cache hit for PM: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\PM_2021-01-01_2026-07-03.csv
+2026-07-03 16:42:16,789 | INFO | src.data_loader | Cache hit for PANW: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\PANW_2021-01-01_2026-07-03.csv
+2026-07-03 16:42:17,349 | INFO | src.data_loader | Cache hit for IBM: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\IBM_2021-01-01_2026-07-03.csv
+2026-07-03 16:42:17,856 | INFO | src.data_loader | Cache hit for RTX: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\RTX_2021-01-01_2026-07-03.csv
+2026-07-03 16:42:18,355 | INFO | src.data_loader | Cache hit for TXN: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\TXN_2021-01-01_2026-07-03.csv
+2026-07-03 16:42:18,891 | INFO | src.data_loader | Cache hit for WFC: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\WFC_2021-01-01_2026-07-03.csv
+2026-07-03 16:42:19,436 | INFO | src.data_loader | Cache hit for SNDK: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\SNDK_2021-01-01_2026-07-03.csv
+2026-07-03 16:42:19,635 | INFO | src.data_loader | Cache hit for DELL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\DELL_2021-01-01_2026-07-03.csv
+2026-07-03 16:42:20,205 | INFO | src.data_loader | Cache hit for AXP: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\AXP_2021-01-01_2026-07-03.csv
+2026-07-03 16:42:20,751 | INFO | src.data_loader | Cache hit for C: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\C_2021-01-01_2026-07-03.csv
+2026-07-03 16:42:21,355 | INFO | src.signal_engine | Analysis finished in 51.56 seconds
+2026-07-03 16:42:21,392 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8716092544:AAGwHQxmUmCf13SrjgJ9IJOewOXrVwfYTCI/getUpdates "HTTP/1.1 200 OK"
+2026-07-03 16:42:31,652 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8716092544:AAGwHQxmUmCf13SrjgJ9IJOewOXrVwfYTCI/getUpdates "HTTP/1.1 200 OK"
+2026-07-10 10:42:23,309 | INFO | src.signal_engine | Starting analysis for markets=['US'] strategies=['Supertrend', 'EMA_Crossover', 'Donchian_Channel', 'ATR_Breakout', 'VWAP', 'MACD']
+2026-07-10 10:42:23,388 | INFO | src.data_loader | Using dry-run synthetic data for NVDA
+2026-07-10 10:42:23,497 | INFO | src.data_loader | Using dry-run synthetic data for AAPL
+2026-07-10 10:42:23,627 | INFO | src.data_loader | Using dry-run synthetic data for GOOG
+2026-07-10 10:42:23,749 | INFO | src.data_loader | Using dry-run synthetic data for MSFT
+2026-07-10 10:42:23,859 | INFO | src.data_loader | Using dry-run synthetic data for AMZN
+2026-07-10 10:42:23,969 | INFO | src.data_loader | Using dry-run synthetic data for AVGO
+2026-07-10 10:42:24,063 | INFO | src.data_loader | Using dry-run synthetic data for META
+2026-07-10 10:42:24,167 | INFO | src.data_loader | Using dry-run synthetic data for TSLA
+2026-07-10 10:42:24,269 | INFO | src.data_loader | Using dry-run synthetic data for MU
+2026-07-10 10:42:24,369 | INFO | src.data_loader | Using dry-run synthetic data for BRK-B
+2026-07-10 10:42:24,493 | INFO | src.data_loader | Using dry-run synthetic data for LLY
+2026-07-10 10:42:24,620 | INFO | src.data_loader | Using dry-run synthetic data for JPM
+2026-07-10 10:42:24,731 | INFO | src.data_loader | Using dry-run synthetic data for WMT
+2026-07-10 10:42:24,826 | INFO | src.data_loader | Using dry-run synthetic data for AMD
+2026-07-10 10:42:24,926 | INFO | src.data_loader | Using dry-run synthetic data for V
+2026-07-10 10:42:25,029 | INFO | src.data_loader | Using dry-run synthetic data for JNJ
+2026-07-10 10:42:25,146 | INFO | src.data_loader | Using dry-run synthetic data for INTC
+2026-07-10 10:42:25,260 | INFO | src.data_loader | Using dry-run synthetic data for XOM
+2026-07-10 10:42:25,352 | INFO | src.data_loader | Using dry-run synthetic data for AMAT
+2026-07-10 10:42:25,447 | INFO | src.data_loader | Using dry-run synthetic data for MA
+2026-07-10 10:42:25,543 | INFO | src.data_loader | Using dry-run synthetic data for ABBV
+2026-07-10 10:42:25,640 | INFO | src.data_loader | Using dry-run synthetic data for CSCO
+2026-07-10 10:42:25,735 | INFO | src.data_loader | Using dry-run synthetic data for CAT
+2026-07-10 10:42:25,836 | INFO | src.data_loader | Using dry-run synthetic data for LRCX
+2026-07-10 10:42:25,944 | INFO | src.data_loader | Using dry-run synthetic data for COST
+2026-07-10 10:42:26,042 | INFO | src.data_loader | Using dry-run synthetic data for BAC
+2026-07-10 10:42:26,143 | INFO | src.data_loader | Using dry-run synthetic data for ORCL
+2026-07-10 10:42:26,238 | INFO | src.data_loader | Using dry-run synthetic data for GE
+2026-07-10 10:42:26,333 | INFO | src.data_loader | Using dry-run synthetic data for UNH
+2026-07-10 10:42:26,427 | INFO | src.data_loader | Using dry-run synthetic data for KO
+2026-07-10 10:42:26,519 | INFO | src.data_loader | Using dry-run synthetic data for HD
+2026-07-10 10:42:26,619 | INFO | src.data_loader | Using dry-run synthetic data for PG
+2026-07-10 10:42:26,720 | INFO | src.data_loader | Using dry-run synthetic data for MS
+2026-07-10 10:42:26,819 | INFO | src.data_loader | Using dry-run synthetic data for CVX
+2026-07-10 10:42:26,910 | INFO | src.data_loader | Using dry-run synthetic data for NFLX
+2026-07-10 10:42:27,004 | INFO | src.data_loader | Using dry-run synthetic data for MRK
+2026-07-10 10:42:27,095 | INFO | src.data_loader | Using dry-run synthetic data for PLTR
+2026-07-10 10:42:27,188 | INFO | src.data_loader | Using dry-run synthetic data for KLAC
+2026-07-10 10:42:27,293 | INFO | src.data_loader | Using dry-run synthetic data for GS
+2026-07-10 10:42:27,392 | INFO | src.data_loader | Using dry-run synthetic data for GEV
+2026-07-10 10:42:27,504 | INFO | src.data_loader | Using dry-run synthetic data for PM
+2026-07-10 10:42:27,596 | INFO | src.data_loader | Using dry-run synthetic data for PANW
+2026-07-10 10:42:27,693 | INFO | src.data_loader | Using dry-run synthetic data for IBM
+2026-07-10 10:42:27,786 | INFO | src.data_loader | Using dry-run synthetic data for RTX
+2026-07-10 10:42:27,877 | INFO | src.data_loader | Using dry-run synthetic data for TXN
+2026-07-10 10:42:27,977 | INFO | src.data_loader | Using dry-run synthetic data for WFC
+2026-07-10 10:42:28,067 | INFO | src.data_loader | Using dry-run synthetic data for SNDK
+2026-07-10 10:42:28,163 | INFO | src.data_loader | Using dry-run synthetic data for DELL
+2026-07-10 10:42:28,266 | INFO | src.data_loader | Using dry-run synthetic data for AXP
+2026-07-10 10:42:28,366 | INFO | src.data_loader | Using dry-run synthetic data for C
+2026-07-10 10:42:28,521 | INFO | src.signal_engine | Analysis finished in 5.20 seconds
+2026-07-10 10:45:06,690 | INFO | src.signal_engine | Starting analysis for markets=['US'] strategies=['Supertrend', 'EMA_Crossover', 'Donchian_Channel', 'ATR_Breakout', 'VWAP', 'MACD']
+2026-07-10 10:45:06,751 | INFO | src.data_loader | Using dry-run synthetic data for NVDA
+2026-07-10 10:45:06,855 | INFO | src.data_loader | Using dry-run synthetic data for AAPL
+2026-07-10 10:45:06,948 | INFO | src.data_loader | Using dry-run synthetic data for GOOG
+2026-07-10 10:45:07,053 | INFO | src.data_loader | Using dry-run synthetic data for MSFT
+2026-07-10 10:45:07,152 | INFO | src.data_loader | Using dry-run synthetic data for AMZN
+2026-07-10 10:45:07,250 | INFO | src.data_loader | Using dry-run synthetic data for AVGO
+2026-07-10 10:45:07,362 | INFO | src.data_loader | Using dry-run synthetic data for META
+2026-07-10 10:45:07,455 | INFO | src.data_loader | Using dry-run synthetic data for TSLA
+2026-07-10 10:45:07,552 | INFO | src.data_loader | Using dry-run synthetic data for MU
+2026-07-10 10:45:07,654 | INFO | src.data_loader | Using dry-run synthetic data for BRK-B
+2026-07-10 10:45:07,750 | INFO | src.data_loader | Using dry-run synthetic data for LLY
+2026-07-10 10:45:07,858 | INFO | src.data_loader | Using dry-run synthetic data for JPM
+2026-07-10 10:45:07,979 | INFO | src.data_loader | Using dry-run synthetic data for WMT
+2026-07-10 10:45:08,102 | INFO | src.data_loader | Using dry-run synthetic data for AMD
+2026-07-10 10:45:08,215 | INFO | src.data_loader | Using dry-run synthetic data for V
+2026-07-10 10:45:08,322 | INFO | src.data_loader | Using dry-run synthetic data for JNJ
+2026-07-10 10:45:08,426 | INFO | src.data_loader | Using dry-run synthetic data for INTC
+2026-07-10 10:45:08,526 | INFO | src.data_loader | Using dry-run synthetic data for XOM
+2026-07-10 10:45:08,634 | INFO | src.data_loader | Using dry-run synthetic data for AMAT
+2026-07-10 10:45:08,734 | INFO | src.data_loader | Using dry-run synthetic data for MA
+2026-07-10 10:45:08,830 | INFO | src.data_loader | Using dry-run synthetic data for ABBV
+2026-07-10 10:45:08,921 | INFO | src.data_loader | Using dry-run synthetic data for CSCO
+2026-07-10 10:45:09,012 | INFO | src.data_loader | Using dry-run synthetic data for CAT
+2026-07-10 10:45:09,117 | INFO | src.data_loader | Using dry-run synthetic data for LRCX
+2026-07-10 10:45:09,214 | INFO | src.data_loader | Using dry-run synthetic data for COST
+2026-07-10 10:45:09,311 | INFO | src.data_loader | Using dry-run synthetic data for BAC
+2026-07-10 10:45:09,409 | INFO | src.data_loader | Using dry-run synthetic data for ORCL
+2026-07-10 10:45:09,505 | INFO | src.data_loader | Using dry-run synthetic data for GE
+2026-07-10 10:45:09,603 | INFO | src.data_loader | Using dry-run synthetic data for UNH
+2026-07-10 10:45:09,720 | INFO | src.data_loader | Using dry-run synthetic data for KO
+2026-07-10 10:45:09,858 | INFO | src.data_loader | Using dry-run synthetic data for HD
+2026-07-10 10:45:09,973 | INFO | src.data_loader | Using dry-run synthetic data for PG
+2026-07-10 10:45:10,103 | INFO | src.data_loader | Using dry-run synthetic data for MS
+2026-07-10 10:45:10,231 | INFO | src.data_loader | Using dry-run synthetic data for CVX
+2026-07-10 10:45:10,449 | INFO | src.data_loader | Using dry-run synthetic data for NFLX
+2026-07-10 10:45:10,550 | INFO | src.data_loader | Using dry-run synthetic data for MRK
+2026-07-10 10:45:10,646 | INFO | src.data_loader | Using dry-run synthetic data for PLTR
+2026-07-10 10:45:10,751 | INFO | src.data_loader | Using dry-run synthetic data for KLAC
+2026-07-10 10:45:10,852 | INFO | src.data_loader | Using dry-run synthetic data for GS
+2026-07-10 10:45:10,950 | INFO | src.data_loader | Using dry-run synthetic data for GEV
+2026-07-10 10:45:11,038 | INFO | src.data_loader | Using dry-run synthetic data for PM
+2026-07-10 10:45:11,131 | INFO | src.data_loader | Using dry-run synthetic data for PANW
+2026-07-10 10:45:11,237 | INFO | src.data_loader | Using dry-run synthetic data for IBM
+2026-07-10 10:45:11,334 | INFO | src.data_loader | Using dry-run synthetic data for RTX
+2026-07-10 10:45:11,433 | INFO | src.data_loader | Using dry-run synthetic data for TXN
+2026-07-10 10:45:11,528 | INFO | src.data_loader | Using dry-run synthetic data for WFC
+2026-07-10 10:45:11,626 | INFO | src.data_loader | Using dry-run synthetic data for SNDK
+2026-07-10 10:45:11,731 | INFO | src.data_loader | Using dry-run synthetic data for DELL
+2026-07-10 10:45:11,827 | INFO | src.data_loader | Using dry-run synthetic data for AXP
+2026-07-10 10:45:11,933 | INFO | src.data_loader | Using dry-run synthetic data for C
+2026-07-10 10:45:12,103 | INFO | src.signal_engine | Analysis finished in 5.40 seconds
+2026-07-10 10:45:22,093 | INFO | src.signal_engine | Starting analysis for markets=['Malaysia', 'US'] strategies=['Supertrend', 'EMA_Crossover', 'Donchian_Channel', 'ATR_Breakout', 'VWAP', 'MACD']
+2026-07-10 10:45:22,163 | INFO | src.data_loader | Cache miss for 1155.KL
+2026-07-10 10:45:25,816 | INFO | src.data_loader | Cache miss for 1295.KL
+2026-07-10 10:45:26,962 | INFO | src.data_loader | Cache miss for 5347.KL
+2026-07-10 10:45:27,702 | INFO | src.data_loader | Cache miss for 1023.KL
+2026-07-10 10:45:28,384 | INFO | src.data_loader | Cache miss for 5225.KL
+2026-07-10 10:45:29,100 | INFO | src.data_loader | Cache miss for 8869.KL
+2026-07-10 10:45:30,146 | INFO | src.data_loader | Cache miss for 5819.KL
+2026-07-10 10:45:31,048 | INFO | src.data_loader | Cache miss for 5285.KL
+2026-07-10 10:45:31,828 | INFO | src.data_loader | Cache miss for 6742.KL
+2026-07-10 10:45:34,196 | INFO | src.data_loader | Cache miss for 1066.KL
+2026-07-10 10:45:35,801 | INFO | src.data_loader | Cache miss for 6033.KL
+2026-07-10 10:45:37,415 | INFO | src.data_loader | Cache miss for 5211.KL
+2026-07-10 10:45:39,011 | INFO | src.data_loader | Cache miss for 3816.KL
+2026-07-10 10:45:40,631 | INFO | src.data_loader | Cache miss for 5183.KL
+2026-07-10 10:45:42,232 | INFO | src.data_loader | Cache miss for 6947.KL
+2026-07-10 10:45:43,815 | INFO | src.data_loader | Cache miss for 5326.KL
+2026-07-10 10:45:45,192 | INFO | src.data_loader | Cache miss for 4863.KL
+2026-07-10 10:45:46,814 | INFO | src.data_loader | Cache miss for 6012.KL
+2026-07-10 10:45:48,439 | INFO | src.data_loader | Cache miss for 1961.KL
+2026-07-10 10:45:50,150 | INFO | src.data_loader | Cache miss for 5398.KL
+2026-07-10 10:45:51,771 | INFO | src.data_loader | Cache miss for 4677.KL
+2026-07-10 10:45:53,372 | INFO | src.data_loader | Cache miss for 2445.KL
+2026-07-10 10:45:54,954 | INFO | src.data_loader | Cache miss for 4707.KL
+2026-07-10 10:45:56,547 | INFO | src.data_loader | Cache miss for 5555.KL
+2026-07-10 10:45:57,554 | INFO | src.data_loader | Cache miss for 1015.KL
+2026-07-10 10:45:59,181 | INFO | src.data_loader | Cache miss for 5249.KL
+2026-07-10 10:46:00,895 | INFO | src.data_loader | Cache miss for 1082.KL
+2026-07-10 10:46:02,498 | INFO | src.data_loader | Cache miss for 2089.KL
+2026-07-10 10:46:04,096 | INFO | src.data_loader | Cache miss for 5246.KL
+2026-07-10 10:46:05,672 | INFO | src.data_loader | Cache miss for 5681.KL
+2026-07-10 10:46:07,311 | INFO | src.data_loader | Cache miss for 6888.KL
+2026-07-10 10:46:08,951 | INFO | src.data_loader | Cache miss for 5235SS.KL
+2026-07-10 10:46:10,581 | INFO | src.data_loader | Cache miss for 5296.KL
+2026-07-10 10:46:12,171 | INFO | src.data_loader | Cache miss for 0097.KL
+2026-07-10 10:46:13,756 | INFO | src.data_loader | Cache miss for 4197.KL
+2026-07-10 10:46:15,435 | INFO | src.data_loader | Cache miss for 7084.KL
+2026-07-10 10:46:17,011 | INFO | src.data_loader | Cache miss for 5878.KL
+2026-07-10 10:46:18,617 | INFO | src.data_loader | Cache miss for 4065.KL
+2026-07-10 10:46:20,263 | INFO | src.data_loader | Cache miss for 5227.KL
+2026-07-10 10:46:21,934 | INFO | src.data_loader | Cache miss for 5031.KL
+2026-07-10 10:46:23,518 | INFO | src.data_loader | Cache miss for 4715.KL
+2026-07-10 10:46:25,122 | INFO | src.data_loader | Cache miss for 7277.KL
+2026-07-10 10:46:26,938 | INFO | src.data_loader | Cache miss for 3689.KL
+2026-07-10 10:46:28,622 | INFO | src.data_loader | Cache miss for 5263.KL
+2026-07-10 10:46:30,927 | INFO | src.data_loader | Cache miss for 3867.KL
+2026-07-10 10:46:31,568 | INFO | src.data_loader | Cache miss for 5288.KL
+2026-07-10 10:46:32,313 | INFO | src.data_loader | Cache miss for 0128.KL
+2026-07-10 10:46:32,989 | INFO | src.data_loader | Cache miss for 3794.KL
+2026-07-10 10:46:34,358 | INFO | src.data_loader | Cache miss for 0166.KL
+2026-07-10 10:46:35,466 | INFO | src.data_loader | Cache miss for 9601.KL
+2026-07-10 10:46:36,769 | INFO | src.data_loader | Cache miss for NVDA
+2026-07-10 10:46:38,046 | INFO | src.data_loader | Cache miss for AAPL
+2026-07-10 10:46:39,300 | INFO | src.data_loader | Cache miss for GOOG
+2026-07-10 10:46:40,412 | INFO | src.data_loader | Cache miss for MSFT
+2026-07-10 10:46:41,486 | INFO | src.data_loader | Cache miss for AMZN
+2026-07-10 10:46:42,621 | INFO | src.data_loader | Cache miss for AVGO
+2026-07-10 10:46:43,674 | INFO | src.data_loader | Cache miss for META
+2026-07-10 10:46:44,704 | INFO | src.data_loader | Cache miss for TSLA
+2026-07-10 10:46:45,819 | INFO | src.data_loader | Cache miss for MU
+2026-07-10 10:46:46,779 | INFO | src.data_loader | Cache miss for BRK-B
+2026-07-10 10:46:47,434 | INFO | src.data_loader | Cache miss for LLY
+2026-07-10 10:46:48,211 | INFO | src.data_loader | Cache miss for JPM
+2026-07-10 10:46:48,903 | INFO | src.data_loader | Cache miss for WMT
+2026-07-10 10:46:49,866 | INFO | src.data_loader | Cache miss for AMD
+2026-07-10 10:46:50,532 | INFO | src.data_loader | Cache miss for V
+2026-07-10 10:46:51,217 | INFO | src.data_loader | Cache miss for JNJ
+2026-07-10 10:46:51,987 | INFO | src.data_loader | Cache miss for INTC
+2026-07-10 10:46:52,695 | INFO | src.data_loader | Cache miss for XOM
+2026-07-10 10:46:53,478 | INFO | src.data_loader | Cache miss for AMAT
+2026-07-10 10:46:54,295 | INFO | src.data_loader | Cache miss for MA
+2026-07-10 10:46:55,113 | INFO | src.data_loader | Cache miss for ABBV
+2026-07-10 10:46:55,882 | INFO | src.data_loader | Cache miss for CSCO
+2026-07-10 10:46:56,561 | INFO | src.data_loader | Cache miss for CAT
+2026-07-10 10:46:57,291 | INFO | src.data_loader | Cache miss for LRCX
+2026-07-10 10:46:57,935 | INFO | src.data_loader | Cache miss for COST
+2026-07-10 10:46:58,664 | INFO | src.data_loader | Cache miss for BAC
+2026-07-10 10:46:59,547 | INFO | src.data_loader | Cache miss for ORCL
+2026-07-10 10:47:00,240 | INFO | src.data_loader | Cache miss for GE
+2026-07-10 10:47:00,976 | INFO | src.data_loader | Cache miss for UNH
+2026-07-10 10:47:01,807 | INFO | src.data_loader | Cache miss for KO
+2026-07-10 10:47:03,124 | INFO | src.data_loader | Cache miss for HD
+2026-07-10 10:47:04,287 | INFO | src.data_loader | Cache miss for PG
+2026-07-10 10:47:05,447 | INFO | src.data_loader | Cache miss for MS
+2026-07-10 10:47:06,495 | INFO | src.data_loader | Cache miss for CVX
+2026-07-10 10:47:07,845 | INFO | src.data_loader | Cache miss for NFLX
+2026-07-10 10:47:09,037 | INFO | src.data_loader | Cache miss for MRK
+2026-07-10 10:47:10,413 | INFO | src.data_loader | Cache miss for PLTR
+2026-07-10 10:47:11,444 | INFO | src.data_loader | Cache miss for KLAC
+2026-07-10 10:47:12,632 | INFO | src.data_loader | Cache miss for GS
+2026-07-10 10:47:13,870 | INFO | src.data_loader | Cache miss for GEV
+2026-07-10 10:47:14,477 | INFO | src.data_loader | Cache miss for PM
+2026-07-10 10:47:15,432 | INFO | src.data_loader | Cache miss for PANW
+2026-07-10 10:47:16,815 | INFO | src.data_loader | Cache miss for IBM
+2026-07-10 10:47:17,998 | INFO | src.data_loader | Cache miss for RTX
+2026-07-10 10:47:19,094 | INFO | src.data_loader | Cache miss for TXN
+2026-07-10 10:47:20,180 | INFO | src.data_loader | Cache miss for WFC
+2026-07-10 10:47:21,425 | INFO | src.data_loader | Cache miss for SNDK
+2026-07-10 10:47:22,024 | INFO | src.data_loader | Cache miss for DELL
+2026-07-10 10:47:23,345 | INFO | src.data_loader | Cache miss for AXP
+2026-07-10 10:47:24,762 | INFO | src.data_loader | Cache miss for C
+2026-07-10 10:47:26,035 | INFO | src.signal_engine | Analysis finished in 123.92 seconds
+2026-07-10 10:50:18,553 | INFO | src.signal_engine | Starting analysis for markets=['Malaysia', 'US'] strategies=['Supertrend', 'EMA_Crossover', 'Donchian_Channel', 'ATR_Breakout', 'VWAP', 'MACD']
+2026-07-10 10:50:18,707 | INFO | src.data_loader | Cache hit for 1155.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\1155_KL_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:19,212 | INFO | src.data_loader | Cache hit for 1295.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\1295_KL_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:19,852 | INFO | src.data_loader | Cache hit for 5347.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\5347_KL_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:20,406 | INFO | src.data_loader | Cache hit for 1023.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\1023_KL_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:20,774 | INFO | src.data_loader | Cache hit for 5225.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\5225_KL_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:21,042 | INFO | src.data_loader | Cache hit for 8869.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\8869_KL_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:21,348 | INFO | src.data_loader | Cache hit for 5819.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\5819_KL_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:21,650 | INFO | src.data_loader | Cache hit for 5285.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\5285_KL_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:21,952 | INFO | src.data_loader | Cache hit for 6742.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\6742_KL_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:22,213 | INFO | src.data_loader | Cache hit for 1066.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\1066_KL_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:22,484 | INFO | src.data_loader | Cache hit for 6033.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\6033_KL_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:22,764 | INFO | src.data_loader | Cache hit for 5211.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\5211_KL_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:23,087 | INFO | src.data_loader | Cache hit for 3816.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\3816_KL_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:23,563 | INFO | src.data_loader | Cache hit for 5183.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\5183_KL_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:23,912 | INFO | src.data_loader | Cache hit for 6947.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\6947_KL_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:24,259 | INFO | src.data_loader | Cache hit for 5326.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\5326_KL_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:24,413 | INFO | src.data_loader | Cache hit for 4863.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\4863_KL_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:24,751 | INFO | src.data_loader | Cache hit for 6012.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\6012_KL_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:25,100 | INFO | src.data_loader | Cache hit for 1961.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\1961_KL_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:25,361 | INFO | src.data_loader | Cache hit for 5398.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\5398_KL_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:25,634 | INFO | src.data_loader | Cache hit for 4677.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\4677_KL_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:25,916 | INFO | src.data_loader | Cache hit for 2445.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\2445_KL_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:26,176 | INFO | src.data_loader | Cache hit for 4707.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\4707_KL_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:26,438 | INFO | src.data_loader | Cache hit for 5555.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\5555_KL_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:26,495 | INFO | src.data_loader | Cache hit for 1015.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\1015_KL_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:26,781 | INFO | src.data_loader | Cache hit for 5249.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\5249_KL_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:27,054 | INFO | src.data_loader | Cache hit for 1082.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\1082_KL_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:27,329 | INFO | src.data_loader | Cache hit for 2089.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\2089_KL_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:27,610 | INFO | src.data_loader | Cache hit for 5246.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\5246_KL_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:27,733 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8716092544:AAGwHQxmUmCf13SrjgJ9IJOewOXrVwfYTCI/getUpdates "HTTP/1.1 200 OK"
+2026-07-10 10:50:27,887 | INFO | src.data_loader | Cache hit for 5681.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\5681_KL_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:28,162 | INFO | src.data_loader | Cache hit for 6888.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\6888_KL_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:28,455 | INFO | src.data_loader | Cache hit for 5235SS.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\5235SS_KL_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:28,735 | INFO | src.data_loader | Cache hit for 5296.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\5296_KL_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:29,024 | INFO | src.data_loader | Cache hit for 0097.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\0097_KL_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:29,295 | INFO | src.data_loader | Cache hit for 4197.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\4197_KL_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:29,568 | INFO | src.data_loader | Cache hit for 7084.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\7084_KL_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:29,845 | INFO | src.data_loader | Cache hit for 5878.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\5878_KL_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:30,129 | INFO | src.data_loader | Cache hit for 4065.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\4065_KL_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:30,424 | INFO | src.data_loader | Cache hit for 5227.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\5227_KL_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:30,709 | INFO | src.data_loader | Cache hit for 5031.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\5031_KL_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:31,029 | INFO | src.data_loader | Cache hit for 4715.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\4715_KL_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:31,408 | INFO | src.data_loader | Cache hit for 7277.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\7277_KL_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:31,682 | INFO | src.data_loader | Cache hit for 3689.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\3689_KL_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:31,964 | INFO | src.data_loader | Cache hit for 5263.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\5263_KL_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:32,248 | INFO | src.data_loader | Cache hit for 3867.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\3867_KL_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:32,533 | INFO | src.data_loader | Cache hit for 5288.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\5288_KL_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:32,845 | INFO | src.data_loader | Cache hit for 0128.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\0128_KL_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:33,140 | INFO | src.data_loader | Cache hit for 3794.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\3794_KL_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:33,440 | INFO | src.data_loader | Cache hit for 0166.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\0166_KL_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:33,718 | INFO | src.data_loader | Cache hit for 9601.KL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\9601_KL_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:33,995 | INFO | src.data_loader | Cache hit for NVDA: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\NVDA_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:34,264 | INFO | src.data_loader | Cache hit for AAPL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\AAPL_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:34,590 | INFO | src.data_loader | Cache hit for GOOG: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\GOOG_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:34,877 | INFO | src.data_loader | Cache hit for MSFT: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\MSFT_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:35,254 | INFO | src.data_loader | Cache hit for AMZN: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\AMZN_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:35,546 | INFO | src.data_loader | Cache hit for AVGO: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\AVGO_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:35,831 | INFO | src.data_loader | Cache hit for META: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\META_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:36,146 | INFO | src.data_loader | Cache hit for TSLA: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\TSLA_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:36,495 | INFO | src.data_loader | Cache hit for MU: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\MU_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:36,886 | INFO | src.data_loader | Cache hit for BRK-B: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\BRK_B_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:37,215 | INFO | src.data_loader | Cache hit for LLY: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\LLY_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:37,523 | INFO | src.data_loader | Cache hit for JPM: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\JPM_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:37,824 | INFO | src.data_loader | Cache hit for WMT: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\WMT_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:38,122 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8716092544:AAGwHQxmUmCf13SrjgJ9IJOewOXrVwfYTCI/getUpdates "HTTP/1.1 200 OK"
+2026-07-10 10:50:38,130 | INFO | src.data_loader | Cache hit for AMD: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\AMD_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:38,522 | INFO | src.data_loader | Cache hit for V: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\V_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:38,968 | INFO | src.data_loader | Cache hit for JNJ: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\JNJ_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:39,330 | INFO | src.data_loader | Cache hit for INTC: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\INTC_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:39,701 | INFO | src.data_loader | Cache hit for XOM: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\XOM_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:39,995 | INFO | src.data_loader | Cache hit for AMAT: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\AMAT_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:40,303 | INFO | src.data_loader | Cache hit for MA: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\MA_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:40,589 | INFO | src.data_loader | Cache hit for ABBV: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\ABBV_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:40,889 | INFO | src.data_loader | Cache hit for CSCO: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\CSCO_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:41,170 | INFO | src.data_loader | Cache hit for CAT: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\CAT_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:41,460 | INFO | src.data_loader | Cache hit for LRCX: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\LRCX_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:41,754 | INFO | src.data_loader | Cache hit for COST: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\COST_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:42,233 | INFO | src.data_loader | Cache hit for BAC: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\BAC_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:42,711 | INFO | src.data_loader | Cache hit for ORCL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\ORCL_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:43,214 | INFO | src.data_loader | Cache hit for GE: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\GE_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:43,630 | INFO | src.data_loader | Cache hit for UNH: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\UNH_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:43,919 | INFO | src.data_loader | Cache hit for KO: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\KO_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:44,198 | INFO | src.data_loader | Cache hit for HD: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\HD_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:44,486 | INFO | src.data_loader | Cache hit for PG: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\PG_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:44,854 | INFO | src.data_loader | Cache hit for MS: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\MS_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:45,154 | INFO | src.data_loader | Cache hit for CVX: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\CVX_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:45,431 | INFO | src.data_loader | Cache hit for NFLX: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\NFLX_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:45,741 | INFO | src.data_loader | Cache hit for MRK: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\MRK_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:46,018 | INFO | src.data_loader | Cache hit for PLTR: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\PLTR_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:46,292 | INFO | src.data_loader | Cache hit for KLAC: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\KLAC_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:46,570 | INFO | src.data_loader | Cache hit for GS: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\GS_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:46,862 | INFO | src.data_loader | Cache hit for GEV: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\GEV_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:47,031 | INFO | src.data_loader | Cache hit for PM: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\PM_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:47,361 | INFO | src.data_loader | Cache hit for PANW: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\PANW_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:47,675 | INFO | src.data_loader | Cache hit for IBM: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\IBM_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:47,967 | INFO | src.data_loader | Cache hit for RTX: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\RTX_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:48,258 | INFO | src.data_loader | Cache hit for TXN: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\TXN_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:48,396 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8716092544:AAGwHQxmUmCf13SrjgJ9IJOewOXrVwfYTCI/getUpdates "HTTP/1.1 200 OK"
+2026-07-10 10:50:48,557 | INFO | src.data_loader | Cache hit for WFC: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\WFC_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:48,868 | INFO | src.data_loader | Cache hit for SNDK: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\SNDK_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:48,976 | INFO | src.data_loader | Cache hit for DELL: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\DELL_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:49,248 | INFO | src.data_loader | Cache hit for AXP: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\AXP_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:49,547 | INFO | src.data_loader | Cache hit for C: C:\Users\alifie\Documents\Project\trading-bot\telegram_stock_signal_bot\data\cache\ohlcv\C_2021-01-01_2026-07-10.csv
+2026-07-10 10:50:54,590 | INFO | src.signal_engine | Analysis finished in 31.36 seconds
+2026-07-10 10:50:55,765 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8716092544:AAGwHQxmUmCf13SrjgJ9IJOewOXrVwfYTCI/sendMessage "HTTP/1.1 200 OK"
+2026-07-10 10:50:58,780 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8716092544:AAGwHQxmUmCf13SrjgJ9IJOewOXrVwfYTCI/getUpdates "HTTP/1.1 200 OK"
+2026-07-10 10:51:09,055 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8716092544:AAGwHQxmUmCf13SrjgJ9IJOewOXrVwfYTCI/getUpdates "HTTP/1.1 200 OK"
+2026-07-10 10:51:19,331 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8716092544:AAGwHQxmUmCf13SrjgJ9IJOewOXrVwfYTCI/getUpdates "HTTP/1.1 200 OK"
+2026-07-10 10:51:29,610 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8716092544:AAGwHQxmUmCf13SrjgJ9IJOewOXrVwfYTCI/getUpdates "HTTP/1.1 200 OK"
+2026-07-10 10:51:39,891 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8716092544:AAGwHQxmUmCf13SrjgJ9IJOewOXrVwfYTCI/getUpdates "HTTP/1.1 200 OK"
+2026-07-10 10:51:50,191 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8716092544:AAGwHQxmUmCf13SrjgJ9IJOewOXrVwfYTCI/getUpdates "HTTP/1.1 200 OK"
+2026-07-10 10:52:00,497 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8716092544:AAGwHQxmUmCf13SrjgJ9IJOewOXrVwfYTCI/getUpdates "HTTP/1.1 200 OK"
+2026-07-10 10:52:04,703 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8716092544:AAGwHQxmUmCf13SrjgJ9IJOewOXrVwfYTCI/getUpdates "HTTP/1.1 200 OK"
+2026-07-10 10:52:05,828 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8716092544:AAGwHQxmUmCf13SrjgJ9IJOewOXrVwfYTCI/sendMessage "HTTP/1.1 200 OK"
+2026-07-10 10:52:15,107 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8716092544:AAGwHQxmUmCf13SrjgJ9IJOewOXrVwfYTCI/getUpdates "HTTP/1.1 200 OK"
+2026-07-10 10:52:25,386 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8716092544:AAGwHQxmUmCf13SrjgJ9IJOewOXrVwfYTCI/getUpdates "HTTP/1.1 200 OK"
+2026-07-10 10:52:35,660 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8716092544:AAGwHQxmUmCf13SrjgJ9IJOewOXrVwfYTCI/getUpdates "HTTP/1.1 200 OK"
+2026-07-10 10:52:45,929 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8716092544:AAGwHQxmUmCf13SrjgJ9IJOewOXrVwfYTCI/getUpdates "HTTP/1.1 200 OK"
+2026-07-10 10:52:56,235 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8716092544:AAGwHQxmUmCf13SrjgJ9IJOewOXrVwfYTCI/getUpdates "HTTP/1.1 200 OK"
+2026-07-10 10:53:06,504 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8716092544:AAGwHQxmUmCf13SrjgJ9IJOewOXrVwfYTCI/getUpdates "HTTP/1.1 200 OK"
+2026-07-10 10:53:16,773 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8716092544:AAGwHQxmUmCf13SrjgJ9IJOewOXrVwfYTCI/getUpdates "HTTP/1.1 200 OK"
+2026-07-10 10:53:27,122 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8716092544:AAGwHQxmUmCf13SrjgJ9IJOewOXrVwfYTCI/getUpdates "HTTP/1.1 200 OK"
+2026-07-10 10:53:37,393 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8716092544:AAGwHQxmUmCf13SrjgJ9IJOewOXrVwfYTCI/getUpdates "HTTP/1.1 200 OK"
+2026-07-10 10:53:47,677 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8716092544:AAGwHQxmUmCf13SrjgJ9IJOewOXrVwfYTCI/getUpdates "HTTP/1.1 200 OK"
+2026-07-10 10:53:57,946 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8716092544:AAGwHQxmUmCf13SrjgJ9IJOewOXrVwfYTCI/getUpdates "HTTP/1.1 200 OK"
+2026-07-10 10:54:08,215 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8716092544:AAGwHQxmUmCf13SrjgJ9IJOewOXrVwfYTCI/getUpdates "HTTP/1.1 200 OK"
+2026-07-10 10:54:18,489 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8716092544:AAGwHQxmUmCf13SrjgJ9IJOewOXrVwfYTCI/getUpdates "HTTP/1.1 200 OK"
+2026-07-10 10:54:28,765 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8716092544:AAGwHQxmUmCf13SrjgJ9IJOewOXrVwfYTCI/getUpdates "HTTP/1.1 200 OK"
+2026-07-10 10:54:39,035 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8716092544:AAGwHQxmUmCf13SrjgJ9IJOewOXrVwfYTCI/getUpdates "HTTP/1.1 200 OK"
+2026-07-10 10:54:49,311 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8716092544:AAGwHQxmUmCf13SrjgJ9IJOewOXrVwfYTCI/getUpdates "HTTP/1.1 200 OK"
+2026-07-10 10:54:59,593 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8716092544:AAGwHQxmUmCf13SrjgJ9IJOewOXrVwfYTCI/getUpdates "HTTP/1.1 200 OK"
+2026-07-10 10:55:09,866 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8716092544:AAGwHQxmUmCf13SrjgJ9IJOewOXrVwfYTCI/getUpdates "HTTP/1.1 200 OK"
+2026-07-10 10:55:20,137 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8716092544:AAGwHQxmUmCf13SrjgJ9IJOewOXrVwfYTCI/getUpdates "HTTP/1.1 200 OK"
+2026-07-10 10:55:30,412 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8716092544:AAGwHQxmUmCf13SrjgJ9IJOewOXrVwfYTCI/getUpdates "HTTP/1.1 200 OK"
+2026-07-10 10:55:40,749 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8716092544:AAGwHQxmUmCf13SrjgJ9IJOewOXrVwfYTCI/getUpdates "HTTP/1.1 200 OK"
+2026-07-10 10:55:51,020 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8716092544:AAGwHQxmUmCf13SrjgJ9IJOewOXrVwfYTCI/getUpdates "HTTP/1.1 200 OK"
+2026-07-10 10:56:01,299 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8716092544:AAGwHQxmUmCf13SrjgJ9IJOewOXrVwfYTCI/getUpdates "HTTP/1.1 200 OK"
+2026-07-10 10:56:11,646 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8716092544:AAGwHQxmUmCf13SrjgJ9IJOewOXrVwfYTCI/getUpdates "HTTP/1.1 200 OK"
+2026-07-10 10:56:22,414 | INFO | httpx | HTTP Request: POST https://api.telegram.org/bot8716092544:AAGwHQxmUmCf13SrjgJ9IJOewOXrVwfYTCI/getUpdates "HTTP/1.1 200 OK"
+2026-07-10 10:56:22,417 | INFO | telegram.ext.Application | Application is stopping. This might take a moment.
+2026-07-10 10:56:22,418 | INFO | apscheduler.scheduler | Scheduler has been shut down
+2026-07-10 10:56:22,438 | INFO | telegram.ext.Application | Application.stop() complete

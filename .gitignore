@@ -1,8 +1,4 @@
 telegram_stock_signal_bot/.env
-telegram_stock_signal_bot/data/cache/
-telegram_stock_signal_bot/data/state/
-telegram_stock_signal_bot/outputs/
-telegram_stock_signal_bot/logs/
 telegram_stock_signal_bot/__pycache__/
 *.pyc
 .pytest_cache/

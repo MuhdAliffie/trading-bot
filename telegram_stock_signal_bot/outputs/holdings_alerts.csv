@@ -1,0 +1,1 @@
+ticker,company_name,market,quantity,average_price,current_price,unrealized_return,latest_signal_by_strategy,number_of_buy_signals,number_of_sell_signals,strongest_label,alert_reason

@@ -1,0 +1,38 @@
+{
+  "run_started_utc": "2026-07-10T02:50:18+00:00",
+  "run_finished_utc": "2026-07-10T02:50:49+00:00",
+  "elapsed_seconds": 31.36,
+  "markets_analyzed": [
+    "Malaysia",
+    "US"
+  ],
+  "strategies_used": [
+    "Supertrend",
+    "EMA_Crossover",
+    "Donchian_Channel",
+    "ATR_Breakout",
+    "VWAP",
+    "MACD"
+  ],
+  "stocks_requested": 100,
+  "stocks_analyzed": 100,
+  "strong_buy_count": 0,
+  "holdings_alert_count": 0,
+  "failed_tickers": [],
+  "warnings": [],
+  "dry_run": false,
+  "send_telegram_requested": true,
+  "removed_daily_outputs": [
+    "latest_signals.csv",
+    "strong_signals.csv",
+    "holdings_alerts.csv",
+    "run_summary.json"
+  ],
+  "outputs": {
+    "latest_signals": "C:\\Users\\alifie\\Documents\\Project\\trading-bot\\telegram_stock_signal_bot\\outputs\\latest_signals.csv",
+    "strong_signals": "C:\\Users\\alifie\\Documents\\Project\\trading-bot\\telegram_stock_signal_bot\\outputs\\strong_signals.csv",
+    "holdings_alerts": "C:\\Users\\alifie\\Documents\\Project\\trading-bot\\telegram_stock_signal_bot\\outputs\\holdings_alerts.csv"
+  },
+  "disclaimer": "Research and paper-trading support only. No automatic trades were placed.",
+  "telegram_sent": true
+}
