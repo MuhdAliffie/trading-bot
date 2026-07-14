@@ -12,6 +12,7 @@ from src.backtest import run_backtest
 from src.data_loader import load_price_data
 from src.holdings import holdings_by_ticker, list_holdings
 from src.indicators import calculate_selected_strategies
+from src.market_conditions import CONDITION_COLUMNS, analyze_market_condition, evaluate_forward_returns, summarize_forward_returns
 from src.signal_scoring import label_signal, score_signal
 from src.storage import clear_daily_outputs, save_dataframe, save_json
 from src.universe import load_universe
@@ -79,6 +80,9 @@ HOLDINGS_COLUMNS = [
     "number_of_sell_signals",
     "strongest_label",
     "alert_reason",
+    "market_condition",
+    "condition_score",
+    "condition_risk_warning",
 ]
 
 
@@ -125,6 +129,8 @@ def analyze_single_ticker(
     use_cache: bool = True,
     refresh_data: bool = False,
     dry_run: bool = False,
+    condition_rows: list[dict] | None = None,
+    evaluation_rows: list[dict] | None = None,
 ) -> tuple[list[dict], list[str]]:
     ticker = str(universe_row["ticker"]).upper()
     warnings: list[str] = []
@@ -145,6 +151,14 @@ def analyze_single_ticker(
             selected_strategies,
             config.STRATEGY_PARAMS,
         )
+        if config.ENABLE_OVERBOUGHT_OVERSOLD_ANALYSIS and condition_rows is not None:
+            metadata = {"ticker": ticker, "company_name": universe_row.get("company_name", ""), "region": universe_row.get("region", "")}
+            try:
+                condition_rows.append(analyze_market_condition(price_data, metadata, _join_warnings(validation["serious_warnings"])))
+                if evaluation_rows is not None:
+                    evaluation_rows.extend(evaluate_forward_returns(price_data, metadata))
+            except Exception as exc:
+                warnings.append(f"{ticker}: market-condition analysis skipped: {exc}")
     except Exception as exc:
         message = f"{ticker}: analysis failed: {exc}"
         logger.exception(message)
@@ -187,7 +201,7 @@ def analyze_single_ticker(
     return rows, warnings
 
 
-def build_holdings_alerts(signals_df: pd.DataFrame, holdings: list[dict]) -> pd.DataFrame:
+def build_holdings_alerts(signals_df: pd.DataFrame, holdings: list[dict], conditions_df: pd.DataFrame | None = None) -> pd.DataFrame:
     output_rows: list[dict] = []
     if not holdings:
         return pd.DataFrame(columns=HOLDINGS_COLUMNS)
@@ -195,6 +209,7 @@ def build_holdings_alerts(signals_df: pd.DataFrame, holdings: list[dict]) -> pd.
     for holding in holdings:
         ticker = str(holding["ticker"]).upper()
         subset = signals_df[signals_df["ticker"] == ticker] if not signals_df.empty else pd.DataFrame()
+        condition = pd.DataFrame() if conditions_df is None or conditions_df.empty else conditions_df[conditions_df["ticker"] == ticker]
         company_name = ""
         if subset.empty:
             output_rows.append(
@@ -211,6 +226,9 @@ def build_holdings_alerts(signals_df: pd.DataFrame, holdings: list[dict]) -> pd.
                     "number_of_sell_signals": 0,
                     "strongest_label": "Risk Alert",
                     "alert_reason": "No current signal data for held stock.",
+                    "market_condition": "",
+                    "condition_score": "",
+                    "condition_risk_warning": "",
                 }
             )
             continue
@@ -243,6 +261,19 @@ def build_holdings_alerts(signals_df: pd.DataFrame, holdings: list[dict]) -> pd.
             strongest = "Hold"
             reason = "No sell or risk alert found."
 
+        condition_name = ""
+        condition_score = ""
+        condition_warning = ""
+        if not condition.empty:
+            condition_row = condition.iloc[-1]
+            condition_name = str(condition_row["condition_classification"])
+            condition_score = max(float(condition_row["oversold_score"]), float(condition_row["overbought_score"]))
+            condition_warning = str(condition_row["risk_warnings"] or "")
+            if condition_name == "OVERBOUGHT_REVERSAL_CONFIRMED":
+                strongest, reason = "Risk Alert", "Held stock is overbought with bearish reversal confirmation; review risk."
+            elif condition_name.startswith("STRONGLY_OVERSOLD") and condition_row["trend_context"] == "DOWNTREND_CONTINUATION":
+                strongest, reason = "Risk Alert", "Held stock is oversold but remains in a strong downtrend."
+
         output_rows.append(
             {
                 "ticker": ticker,
@@ -257,6 +288,9 @@ def build_holdings_alerts(signals_df: pd.DataFrame, holdings: list[dict]) -> pd.
                 "number_of_sell_signals": sell_count,
                 "strongest_label": strongest,
                 "alert_reason": reason,
+                "market_condition": condition_name,
+                "condition_score": condition_score,
+                "condition_risk_warning": condition_warning,
             }
         )
 
@@ -283,6 +317,8 @@ def run_daily_analysis(
     top_n = top_n or config.DEFAULT_TOP_N
     warning_rows: list[str] = []
     all_rows: list[dict] = []
+    condition_rows: list[dict] = []
+    evaluation_rows: list[dict] = []
 
     logger.info("Starting analysis for markets=%s strategies=%s", selected_markets, selected_strategies)
     universe = load_universe(selected_markets)
@@ -297,6 +333,8 @@ def run_daily_analysis(
             use_cache=use_cache,
             refresh_data=refresh_data,
             dry_run=dry_run,
+            condition_rows=condition_rows,
+            evaluation_rows=evaluation_rows,
         )
         all_rows.extend(rows)
         warning_rows.extend(warnings)
@@ -315,11 +353,17 @@ def run_daily_analysis(
     if not strong_df.empty:
         strong_df = strong_df.sort_values("score", ascending=False)
 
-    holdings_alerts_df = build_holdings_alerts(signals_df, holdings)
+    conditions_df = pd.DataFrame(condition_rows, columns=CONDITION_COLUMNS)
+    if not conditions_df.empty:
+        conditions_df = conditions_df.sort_values("condition_confidence", ascending=False)
+    evaluation_df = summarize_forward_returns(pd.DataFrame(evaluation_rows))
+    holdings_alerts_df = build_holdings_alerts(signals_df, holdings, conditions_df)
 
     latest_path = save_dataframe(signals_df, "latest_signals.csv")
     strong_path = save_dataframe(strong_df, "strong_signals.csv")
     holdings_path = save_dataframe(holdings_alerts_df, "holdings_alerts.csv")
+    conditions_path = save_dataframe(conditions_df, "overbought_oversold.csv")
+    evaluation_path = save_dataframe(evaluation_df, "market_condition_evaluation.csv")
 
     failed_tickers = sorted(
         {
@@ -341,6 +385,13 @@ def run_daily_analysis(
         "holdings_alert_count": int((holdings_alerts_df["strongest_label"].isin(["Sell Alert", "Risk Alert"])).sum())
         if not holdings_alerts_df.empty
         else 0,
+        "market_conditions": {
+            "oversold_count": int(conditions_df["condition_classification"].str.contains("OVERSOLD", na=False).sum()),
+            "overbought_count": int(conditions_df["condition_classification"].str.contains("OVERBOUGHT", na=False).sum()),
+            "strong_or_extreme_count": int(conditions_df["condition_classification"].str.startswith("STRONGLY", na=False).sum()),
+            "reversal_confirmed_count": int(conditions_df["condition_classification"].str.endswith("REVERSAL_CONFIRMED", na=False).sum()),
+            "by_market": {market: conditions_df[conditions_df["region"] == market]["condition_classification"].value_counts().to_dict() for market in selected_markets},
+        },
         "failed_tickers": failed_tickers,
         "warnings": warning_rows[:50],
         "dry_run": dry_run,
@@ -350,6 +401,8 @@ def run_daily_analysis(
             "latest_signals": str(latest_path),
             "strong_signals": str(strong_path),
             "holdings_alerts": str(holdings_path),
+            "overbought_oversold": str(conditions_path),
+            "market_condition_evaluation": str(evaluation_path),
         },
         "disclaimer": "Research and paper-trading support only. No automatic trades were placed.",
     }

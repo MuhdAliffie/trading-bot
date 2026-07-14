@@ -104,3 +104,4 @@ def list_holdings(db_path: Path | None = None) -> list[dict]:
 
 def holdings_by_ticker(db_path: Path | None = None) -> dict[str, dict]:
     return {row["ticker"]: row for row in list_holdings(db_path)}
+

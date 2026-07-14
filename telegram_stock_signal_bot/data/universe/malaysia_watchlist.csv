@@ -9,39 +9,38 @@ ticker,company_name,region,sector
 5285.KL,SD Guthrie Bhd,Malaysia,Process Industries
 6742.KL,YTL Power International Bhd.,Malaysia,Utilities
 1066.KL,RHB Bank Bhd.,Malaysia,Finance
-5183.KL,PETRONAS Chemicals Group Bhd.,Malaysia,Process Industries
 3816.KL,MISC Bhd,Malaysia,Transportation
-6033.KL,Petronas Gas Bhd.,Malaysia,Utilities
-6947.KL,CelcomDigi Berhad,Malaysia,Communications
 5211.KL,Sunway Bhd.,Malaysia,Industrial Services
+6947.KL,CelcomDigi Berhad,Malaysia,Communications
+6033.KL,Petronas Gas Bhd.,Malaysia,Utilities
+5183.KL,PETRONAS Chemicals Group Bhd.,Malaysia,Process Industries
 5326.KL,99 Speed Mart Retail Holdings Bhd,Malaysia,Retail Trade
 4863.KL,Telekom Malaysia Bhd.,Malaysia,Communications
-6012.KL,Maxis Bhd.,Malaysia,Communications
 1961.KL,IOI Corporation Berhad,Malaysia,Process Industries
+6012.KL,Maxis Bhd.,Malaysia,Communications
 5398.KL,Gamuda Bhd.,Malaysia,Industrial Services
 2445.KL,Kuala Lumpur Kepong Bhd.,Malaysia,Process Industries
 4677.KL,YTL Corp Bhd.,Malaysia,Utilities
 5555.KL,Sunway Healthcare Holdings Berhad,Malaysia,Health Services
 1015.KL,AMMB Holdings Bhd.,Malaysia,Finance
 2089.KL,United Plantations Bhd.,Malaysia,Process Industries
-4707.KL,Nestle (Malaysia) Bhd.,Malaysia,Consumer Non-Durables
-1082.KL,Hong Leong Financial Group Bhd.,Malaysia,Finance
 5246.KL,Westports Holdings Bhd.,Malaysia,Transportation
+1082.KL,Hong Leong Financial Group Bhd.,Malaysia,Finance
 5249.KL,IOI Properties Group Bhd.,Malaysia,Finance
 5681.KL,Petronas Dagangan Bhd.,Malaysia,Distribution Services
 6888.KL,Axiata Group Bhd.,Malaysia,Communications
-5235SS.KL,KLCC Property Holdings Bhd.,Malaysia,Finance
 5296.KL,MR. D.I.Y. Group (M) Bhd.,Malaysia,Distribution Services
+5235SS.KL,KLCC Property Holdings Bhd.,Malaysia,Finance
 4197.KL,Sime Darby Bhd.,Malaysia,Distribution Services
-0097.KL,Vitrox Corp. Bhd.,Malaysia,Electronic Technology
 7084.KL,QL Resources Bhd.,Malaysia,Consumer Non-Durables
+0097.KL,Vitrox Corp. Bhd.,Malaysia,Electronic Technology
 5878.KL,KPJ Healthcare Bhd.,Malaysia,Health Services
 4065.KL,PPB Group Bhd.,Malaysia,Process Industries
 5227.KL,IGB Real Estate Investment Trust,Malaysia,Finance
 5031.KL,TIME dotCom Bhd.,Malaysia,Technology Services
 3689.KL,Fraser & Neave Holdings Bhd.,Malaysia,Consumer Non-Durables
-7277.KL,Dialog Group Bhd.,Malaysia,Industrial Services
 4715.KL,Genting Malaysia Bhd.,Malaysia,Consumer Services
+7277.KL,Dialog Group Bhd.,Malaysia,Industrial Services
 5263.KL,Sunway Construction Group Bhd.,Malaysia,Industrial Services
 5288.KL,Sime Darby Property Bhd.,Malaysia,Finance
 3867.KL,Malaysian Pacific Industries Bhd.,Malaysia,Electronic Technology
@@ -50,52 +49,53 @@ ticker,company_name,region,sector
 9601.KL,Genting Bhd.,Malaysia,Consumer Services
 5337.KL,Eco-Shop Marketing Berhad,Malaysia,Retail Trade
 1899.KL,Batu Kawan Bhd.,Malaysia,Process Industries
+3336.KL,IJM Corporation Berhad,Malaysia,Industrial Services
 0166.KL,Inari Amertron Berhad,Malaysia,Electronic Technology
 2488.KL,Alliance Bank Malaysia Bhd.,Malaysia,Finance
-3336.KL,IJM Corporation Berhad,Malaysia,Industrial Services
 5176.KL,Sunway Real Estate Investment Trust,Malaysia,Finance
 5273.KL,Chin Hin Group Bhd,Malaysia,Distribution Services
 5005.KL,Unisem (M) Bhd.,Malaysia,Electronic Technology
+5340.KL,UMS Integration Limited,Malaysia,Electronic Technology
+0151.KL,Kelington Group Bhd.,Malaysia,Industrial Services
 1818.KL,Bursa Malaysia Bhd.,Malaysia,Finance
 5292.KL,UWC Bhd.,Malaysia,Producer Manufacturing
-5340.KL,UMS Integration Limited,Malaysia,Electronic Technology
 5212.KL,Pavilion Real Estate Investment Trust,Malaysia,Finance
 3034.KL,Hap Seng Consolidated Bhd.,Malaysia,Process Industries
 8206.KL,Eco World Development Group Bhd.,Malaysia,Finance
-0151.KL,Kelington Group Bhd.,Malaysia,Industrial Services
 5209.KL,Gas Malaysia Bhd.,Malaysia,Utilities
-0208.KL,Greatech Technology Bhd.,Malaysia,Producer Manufacturing
 5053.KL,OSK Holdings Bhd.,Malaysia,Finance
+0208.KL,Greatech Technology Bhd.,Malaysia,Producer Manufacturing
 8621.KL,LPI Capital Bhd,Malaysia,Finance
 5185.KL,Affin Bank Bhd.,Malaysia,Finance
 0138.KL,Zetrix AI Bhd,Malaysia,Technology Services
-3301.KL,Hong Leong Industries Bhd.,Malaysia,Consumer Durables
 4731.KL,Scientex Bhd.,Malaysia,Process Industries
 3255.KL,Heineken Malaysia Bhd.,Malaysia,Consumer Non-Durables
+3301.KL,Hong Leong Industries Bhd.,Malaysia,Consumer Durables
 7293.KL,Yinson Holdings Bhd.,Malaysia,Producer Manufacturing
-7113.KL,Top Glove Corporation Bhd.,Malaysia,Health Technology
-1171.KL,MBSB Bhd,Malaysia,Finance
 5357.KL,Skyechip Berhad,Malaysia,Electronic Technology
+1171.KL,MBSB Bhd,Malaysia,Finance
+7113.KL,Top Glove Corporation Bhd.,Malaysia,Health Technology
 2836.KL,Carlsberg Brewery Malaysia Bhd.,Malaysia,Consumer Non-Durables
-2291.KL,Genting Plantations Bhd.,Malaysia,Process Industries
 5309.KL,Itmax System Bhd,Malaysia,Commercial Services
+2291.KL,Genting Plantations Bhd.,Malaysia,Process Industries
 5258.KL,Bank Islam Malaysia Bhd.,Malaysia,Finance
 5606.KL,IGB Bhd.,Malaysia,Finance
-5323.KL,Johor Plantations Group Bhd,Malaysia,Process Industries
 8664.KL,S P Setia Bhd.,Malaysia,Finance
-5200.KL,UOA Development Bhd.,Malaysia,Finance
+5323.KL,Johor Plantations Group Bhd,Malaysia,Process Industries
 5126.KL,Sarawak Oil Palms Bhd.,Malaysia,Process Industries
+5200.KL,UOA Development Bhd.,Malaysia,Finance
 5306.KL,Farm Fresh Bhd.,Malaysia,Consumer Non-Durables
-4006.KL,Oriental Holdings Bhd.,Malaysia,Retail Trade
 5286.KL,Mi Technovation Bhd.,Malaysia,Producer Manufacturing
-5264.KL,Malakoff Corporation Bhd,Malaysia,Utilities
+4006.KL,Oriental Holdings Bhd.,Malaysia,Retail Trade
 5106.KL,Axis Real Estate Investment Trust,Malaysia,Finance
-1163.KL,Allianz Malaysia Bhd.,Malaysia,Miscellaneous
+5264.KL,Malakoff Corporation Bhd,Malaysia,Utilities
 5238.KL,AirAsia X Bhd.,Malaysia,Transportation
+1163.KL,Allianz Malaysia Bhd.,Malaysia,Miscellaneous
 5168.KL,Hartalega Holdings Bhd.,Malaysia,Producer Manufacturing
-9822.KL,SAM Engineering & Equipment (M) Bhd,Malaysia,Producer Manufacturing
 7160.KL,Pentamaster Corp. Bhd.,Malaysia,Producer Manufacturing
+9822.KL,SAM Engineering & Equipment (M) Bhd,Malaysia,Producer Manufacturing
 7172.KL,PMB Technology Bhd.,Malaysia,Producer Manufacturing
-5038.KL,KSL Holdings Bhd.,Malaysia,Finance
 5148.KL,UEM Sunrise Bhd.,Malaysia,Finance
-7161.KL,Kerjaya Prospek Group Berhad,Malaysia,Industrial Services
+5102.KL,Guan Chong Bhd.,Malaysia,Consumer Non-Durables
+5038.KL,KSL Holdings Bhd.,Malaysia,Finance
+5151.KL,Hextar Global Bhd.,Malaysia,Process Industries

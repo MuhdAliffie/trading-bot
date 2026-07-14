@@ -105,6 +105,7 @@ def download_yfinance(ticker: str, start_date: str, end_date: str | None) -> pd.
         ticker,
         start=start_date,
         end=end_date,
+        interval=config.PRICE_INTERVAL,
         auto_adjust=False,
         progress=False,
         threads=False,
@@ -153,4 +154,3 @@ def load_price_data(
             warnings.append("used stale cache after download failure")
             return load_price_cache(path), warnings
         raise
-

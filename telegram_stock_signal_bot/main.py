@@ -6,11 +6,13 @@ import sys
 import pandas as pd
 
 import config
+from src.analysis_browser import format_analysed_stocks, format_stock_analysis, get_stock_analysis, list_analysed_stocks, normalize_requested_ticker
 from src.holdings import add_holding, clear_holdings, list_holdings, remove_holding, update_holding
 from src.scheduler import run_scheduler
 from src.signal_engine import run_daily_analysis
 from src.storage import load_output_csv
 from src.telegram_bot import run_bot
+from src.trade_status import analyze_trade_statuses, format_trade_status
 from src.utils import ensure_directories
 from src.watchlist_fetcher import refresh_top_watchlists
 
@@ -31,6 +33,13 @@ def build_parser() -> argparse.ArgumentParser:
     subparsers.add_parser("bot", help="Run Telegram bot command listener.")
     subparsers.add_parser("schedule", help="Run the built-in daily scheduler.")
     subparsers.add_parser("signals", help="Print latest saved signals.")
+    subparsers.add_parser("analysed-stocks", help="List stocks from the latest saved analysis.")
+    stock_analysis = subparsers.add_parser("stock-analysis", help="Show full saved analysis for one ticker.")
+    stock_analysis.add_argument("ticker")
+    conditions = subparsers.add_parser("market-conditions", help="Print latest overbought/oversold conditions.")
+    conditions.add_argument("--state", choices=["oversold", "overbought", "all"], default="all")
+    conditions.add_argument("--market", choices=config.REGIONS)
+    conditions.add_argument("--top-n", type=int, default=config.DEFAULT_TOP_N)
     refresh = subparsers.add_parser("refresh-watchlists", help="Fetch top market-cap watchlists.")
     refresh.add_argument("--top-n", type=int, default=config.DEFAULT_WATCHLIST_TOP_N)
 
@@ -50,6 +59,8 @@ def build_parser() -> argparse.ArgumentParser:
     update.add_argument("quantity", type=float)
     update.add_argument("average_price", type=float)
     holdings_sub.add_parser("clear", help="Remove all holdings.")
+    holdings_analyze = holdings_sub.add_parser("analyze", help="Show present status of saved trades.")
+    holdings_analyze.add_argument("ticker", nargs="?")
     return parser
 
 
@@ -81,6 +92,29 @@ def handle_holdings(args: argparse.Namespace) -> int:
             print("No holdings saved.")
         else:
             _print_dataframe(pd.DataFrame(rows), "Holdings")
+    elif command == "analyze":
+        try:
+            requested_ticker = normalize_requested_ticker(args.ticker) if args.ticker else None
+        except ValueError as exc:
+            print(exc)
+            return 2
+        signals = load_output_csv("latest_signals.csv")
+        conditions = load_output_csv("overbought_oversold.csv")
+        holdings = list_holdings()
+        if not holdings:
+            print("No holdings saved. Add one with python main.py holdings add TICKER MARKET QTY PRICE.")
+            return 0
+        try:
+            reports = analyze_trade_statuses(
+                holdings, signals, conditions, args.ticker,
+            )
+        except ValueError as exc:
+            print(exc)
+            return 2
+        if not reports:
+            print(f"Ticker {args.ticker.strip().upper()} is not in your saved holdings.")
+            return 1
+        print("\n\n".join(format_trade_status(report) for report in reports))
     return 0
 
 
@@ -92,6 +126,44 @@ def handle_signals() -> int:
     latest = latest.sort_values("score", ascending=False)
     columns = ["ticker", "region", "strategy", "latest_signal", "decision_label", "score", "latest_signal_date"]
     _print_dataframe(latest[columns], "Latest signals")
+    return 0
+
+
+def handle_market_conditions(args: argparse.Namespace) -> int:
+    frame = load_output_csv("overbought_oversold.csv")
+    if frame.empty:
+        print("No market conditions found. Run python main.py analyze first.")
+        return 0
+    if args.state != "all":
+        frame = frame[frame["condition_classification"].str.contains(args.state.upper(), na=False)]
+    if args.market:
+        frame = frame[frame["region"] == args.market]
+    score_column = "oversold_score" if args.state == "oversold" else "overbought_score" if args.state == "overbought" else "condition_confidence"
+    frame = frame.sort_values(score_column, ascending=False)
+    columns = ["ticker", "company_name", "region", "condition_classification", score_column, "trend_context", "actionable_candidate", "rationale"]
+    _print_dataframe(frame[columns], "Market conditions", args.top_n)
+    return 0
+
+
+def handle_analysed_stocks() -> int:
+    print(format_analysed_stocks(list_analysed_stocks(load_output_csv("latest_signals.csv"))))
+    return 0
+
+
+def handle_stock_analysis(ticker: str) -> int:
+    signals = load_output_csv("latest_signals.csv")
+    if signals.empty:
+        print("No saved analysis found. Run python main.py analyze first.")
+        return 0
+    try:
+        detail = get_stock_analysis(signals, load_output_csv("overbought_oversold.csv"), ticker)
+    except ValueError as exc:
+        print(exc)
+        return 2
+    if detail is None:
+        print(f"Ticker {ticker.strip().upper()} was not analysed in the latest run.")
+        return 1
+    print(format_stock_analysis(detail))
     return 0
 
 
@@ -120,6 +192,12 @@ def main(argv: list[str] | None = None) -> int:
         return handle_holdings(args)
     if args.command == "signals":
         return handle_signals()
+    if args.command == "analysed-stocks":
+        return handle_analysed_stocks()
+    if args.command == "stock-analysis":
+        return handle_stock_analysis(args.ticker)
+    if args.command == "market-conditions":
+        return handle_market_conditions(args)
     if args.command == "refresh-watchlists":
         counts = refresh_top_watchlists(args.top_n)
         print(f"Updated watchlists: Malaysia={counts['Malaysia']}, US={counts['US']}")

@@ -107,6 +107,8 @@ The generated files are:
 outputs/latest_signals.csv
 outputs/strong_signals.csv
 outputs/holdings_alerts.csv
+outputs/overbought_oversold.csv
+outputs/market_condition_evaluation.csv
 outputs/run_summary.json
 ```
 
@@ -194,6 +196,15 @@ List holdings:
 python main.py holdings list
 ```
 
+Review all current trades using the latest saved analysis, or select one holding:
+
+```powershell
+python main.py holdings analyze
+python main.py holdings analyze AAPL
+```
+
+In Telegram, use `/tradestatus` or `/tradestatus AAPL`. These commands are read-only and do not refresh market data or place trades. Run `python main.py analyze --markets Malaysia US` first when you need current saved results for both markets.
+
 Update a holding:
 
 ```powershell
@@ -224,6 +235,30 @@ python main.py signals
 
 For full results, open the CSV files in `outputs/`.
 
+List every stock in the latest saved run or inspect one without downloading data again:
+
+```powershell
+python main.py analysed-stocks
+python main.py stock-analysis AAPL
+python main.py stock-analysis 1155.KL
+```
+
+In Telegram, `/analysedstocks` presents company buttons with Previous/Next pagination. Filter them with `/analysedstocks Malaysia` or `/analysedstocks US`. If only one market appears, the latest saved run only contains that market; refresh both with:
+
+```powershell
+python main.py analyze --markets Malaysia US
+```
+
+View daily overbought/oversold conditions separately from trading signals:
+
+```powershell
+python main.py market-conditions
+python main.py market-conditions --state oversold --market Malaysia --top-n 10
+python main.py market-conditions --state overbought --market US --top-n 10
+```
+
+These are market conditions, not automatic BUY or SELL instructions. `REVERSAL_CONFIRMED` means at least two independent indicator families support the condition and at least one directionally appropriate exit event occurred. Review `trend_context`, `risk_warnings`, and `rationale` before making any decision.
+
 ## 10. Run the Telegram Bot Listener
 
 After setting `TELEGRAM_BOT_TOKEN` in `.env`:
@@ -243,12 +278,18 @@ Useful Telegram commands:
 /addholding AAPL US 10 190.50
 /removeholding AAPL
 /signals
-/signals-my
-/signals-us
+/signalsmy
+/signalsus
 /strongbuy
 /strongbuymy
-/strongbuy-us
+/strongbuyus
 /sellalerts
+/oversold
+/oversoldmy
+/oversoldus
+/overbought
+/overboughtmy
+/overboughtus
 /readguide
 /analysismethod
 /updateuniverse

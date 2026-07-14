@@ -1,10 +1,9 @@
 {
-  "run_started_utc": "2026-07-10T02:50:18+00:00",
-  "run_finished_utc": "2026-07-10T02:50:49+00:00",
-  "elapsed_seconds": 31.36,
+  "run_started_utc": "2026-07-14T09:05:53+00:00",
+  "run_finished_utc": "2026-07-14T09:09:16+00:00",
+  "elapsed_seconds": 202.58,
   "markets_analyzed": [
-    "Malaysia",
-    "US"
+    "Malaysia"
   ],
   "strategies_used": [
     "Supertrend",
@@ -16,23 +15,44 @@
   ],
   "stocks_requested": 100,
   "stocks_analyzed": 100,
-  "strong_buy_count": 0,
-  "holdings_alert_count": 0,
+  "strong_buy_count": 1,
+  "holdings_alert_count": 3,
+  "market_conditions": {
+    "oversold_count": 16,
+    "overbought_count": 16,
+    "strong_or_extreme_count": 2,
+    "reversal_confirmed_count": 5,
+    "by_market": {
+      "Malaysia": {
+        "NEUTRAL": 68,
+        "DEVELOPING_OVERSOLD": 12,
+        "DEVELOPING_OVERBOUGHT": 9,
+        "OVERBOUGHT_REVERSAL_CONFIRMED": 4,
+        "OVERSOLD": 3,
+        "STRONGLY_OVERBOUGHT": 2,
+        "OVERSOLD_REVERSAL_CONFIRMED": 1,
+        "OVERBOUGHT": 1
+      }
+    }
+  },
   "failed_tickers": [],
   "warnings": [],
   "dry_run": false,
-  "send_telegram_requested": true,
+  "send_telegram_requested": false,
   "removed_daily_outputs": [
     "latest_signals.csv",
     "strong_signals.csv",
     "holdings_alerts.csv",
+    "overbought_oversold.csv",
+    "market_condition_evaluation.csv",
     "run_summary.json"
   ],
   "outputs": {
     "latest_signals": "C:\\Users\\alifie\\Documents\\Project\\trading-bot\\telegram_stock_signal_bot\\outputs\\latest_signals.csv",
     "strong_signals": "C:\\Users\\alifie\\Documents\\Project\\trading-bot\\telegram_stock_signal_bot\\outputs\\strong_signals.csv",
-    "holdings_alerts": "C:\\Users\\alifie\\Documents\\Project\\trading-bot\\telegram_stock_signal_bot\\outputs\\holdings_alerts.csv"
+    "holdings_alerts": "C:\\Users\\alifie\\Documents\\Project\\trading-bot\\telegram_stock_signal_bot\\outputs\\holdings_alerts.csv",
+    "overbought_oversold": "C:\\Users\\alifie\\Documents\\Project\\trading-bot\\telegram_stock_signal_bot\\outputs\\overbought_oversold.csv",
+    "market_condition_evaluation": "C:\\Users\\alifie\\Documents\\Project\\trading-bot\\telegram_stock_signal_bot\\outputs\\market_condition_evaluation.csv"
   },
-  "disclaimer": "Research and paper-trading support only. No automatic trades were placed.",
-  "telegram_sent": true
+  "disclaimer": "Research and paper-trading support only. No automatic trades were placed."
 }

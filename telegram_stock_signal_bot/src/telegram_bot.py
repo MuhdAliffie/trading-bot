@@ -11,40 +11,87 @@ import pandas as pd
 import requests
 
 import config
+from src.analysis_browser import filter_analysed_stocks, format_analysed_stocks, format_stock_analysis, get_stock_analysis, list_analysed_stocks, normalize_requested_ticker
 from src.holdings import add_holding, clear_holdings, list_holdings, remove_holding, update_holding
 from src.storage import load_output_csv
+from src.trade_status import analyze_trade_statuses, format_trade_status
 
 logger = logging.getLogger(__name__)
 
 MAX_TELEGRAM_LENGTH = 3500
 BOT_LOCK_PATH = config.STATE_DIR / "telegram_bot.lock"
 
-HELP_COMMANDS = [
-    ("/start", "Show the bot intro and command list."),
-    ("/help", "Show all commands and what each one does."),
-    ("/holdings", "List your saved holdings with quantity and average price."),
-    ("/addholding TICKER MARKET QTY AVG_PRICE", "Add or replace a holding, for example /addholding AAPL US 10 190.50."),
-    ("/removeholding TICKER", "Remove one holding from the local database."),
-    ("/updateholding TICKER QTY AVG_PRICE", "Update quantity and average price for an existing holding."),
-    ("/clearholdings", "Delete all saved holdings."),
-    ("/signals", "Show latest actionable signals for Malaysia and US."),
-    ("/signals-my", "Show latest actionable Malaysia signals. Alias: /signals_my."),
-    ("/signals-us", "Show latest actionable US signals. Alias: /signals_us."),
-    ("/strongbuy", "Show Strong Buy candidates or top Watch fallback for Malaysia and US."),
-    ("/strongbuymy", "Show Malaysia Strong Buy candidates or Watch fallback. Aliases: /strongbuy-my, /strongbuy_my."),
-    ("/strongbuy-us", "Show US Strong Buy candidates or Watch fallback. Alias: /strongbuy_us."),
-    ("/sellalerts", "Show Sell Alert and Risk Alert rows for your holdings."),
-    ("/readguide", "Learn how to read scores, labels, dates, and reasons in bot responses."),
-    ("/analysismethod", "Learn how the bot analyzes stocks and creates labels."),
-    ("/updateuniverse", "Refresh Malaysia and US universe lists with the newest top 100 stocks."),
-    ("/analyze", "Run the daily Malaysia and US analysis, then send the Telegram summary."),
-    ("/status", "Show the latest run status, counts, and timestamp."),
+HELP_SECTIONS = [
+    (
+        "VIEW SIGNALS",
+        [
+            ("/strongbuy", "Best buy candidates (Malaysia + US)"),
+            ("/strongbuymy", "Best Malaysia buy candidates"),
+            ("/strongbuyus", "Best US buy candidates"),
+            ("/signals", "All current signals (Malaysia + US)"),
+            ("/signalsmy", "Malaysia signals only"),
+            ("/signalsus", "US signals only"),
+            ("/sellalerts", "Sell and risk alerts for your holdings"),
+            ("/tradestatus [TICKER]", "Explain the present status of saved trades"),
+            ("/analysedstocks [Malaysia|US]", "Choose a company from the latest saved run"),
+            ("/stockanalysis TICKER", "Show full saved details for one stock"),
+            ("/oversold", "Oversold conditions; confirmation shown separately"),
+            ("/oversoldmy", "Malaysia oversold conditions"),
+            ("/oversoldus", "US oversold conditions"),
+            ("/overbought", "Overbought conditions; confirmation shown separately"),
+            ("/overboughtmy", "Malaysia overbought conditions"),
+            ("/overboughtus", "US overbought conditions"),
+        ],
+    ),
+    (
+        "MANAGE HOLDINGS",
+        [
+            ("/holdings", "View your saved holdings"),
+            ("/addholding TICKER MARKET QTY PRICE", "Add or replace a holding"),
+            ("/updateholding TICKER QTY PRICE", "Change a holding"),
+            ("/removeholding TICKER", "Remove one holding"),
+            ("/clearholdings", "Remove all holdings"),
+        ],
+    ),
+    (
+        "RUN & CHECK",
+        [
+            ("/analyze", "Run a fresh analysis now"),
+            ("/status", "Check the latest analysis run"),
+            ("/updateuniverse", "Refresh the top 100 stocks per market"),
+        ],
+    ),
+    (
+        "HELP",
+        [
+            ("/readguide", "Understand scores, labels, dates, and reasons"),
+            ("/analysismethod", "See how stocks are analyzed"),
+            ("/help", "Show this command list"),
+        ],
+    ),
 ]
+
+HELP_COMMANDS = [command for _, commands in HELP_SECTIONS for command in commands]
 
 MARKET_TITLES = {
     "Malaysia": "Malaysia",
     "US": "US",
 }
+
+
+async def telegram_error_handler(update, context) -> None:
+    """Log polling/network interruptions without crashing or dumping a traceback."""
+    from telegram.error import NetworkError, TimedOut
+
+    error = context.error
+    if isinstance(error, (NetworkError, TimedOut)):
+        logger.warning("Telegram connection interrupted; polling will retry: %s", error)
+        return
+
+    logger.error(
+        "Unexpected error while processing a Telegram update",
+        exc_info=(type(error), error, error.__traceback__),
+    )
 
 
 def _pid_exists(pid: int) -> bool:
@@ -375,7 +422,7 @@ def format_analysis_messages(
         messages.append("Data Quality / Download Issues\n" + warning_text)
 
     messages.append(
-        "No automatic trades were placed. Review manually in Moomoo before trading."
+        "No automatic trades were placed. Review manually with your broker before trading."
     )
     return [_trim_message(message) for message in messages]
 
@@ -417,14 +464,34 @@ def _holdings_text() -> str:
         return "No holdings saved."
     lines = ["Current holdings:"]
     for row in holdings:
-        lines.append(
-            f"{row['ticker']} | {row['market']} | Qty {row['quantity']} | Avg {row['average_price']}"
-        )
+        lines.append(f"{row['ticker']} | {row['market']} | Qty {row['quantity']} | Avg {row['average_price']}")
     return "\n".join(lines)
 
 
 async def _reply(update, text: str) -> None:
     await update.message.reply_text(_trim_message(text))
+
+
+async def _reply_long(update, text: str) -> None:
+    """Send complete line-oriented output across multiple Telegram messages."""
+    await _reply_long_message(update.message, text)
+
+
+async def _reply_long_message(message, text: str) -> None:
+    chunks: list[str] = []
+    current: list[str] = []
+    length = 0
+    for line in text.splitlines():
+        addition = len(line) + (1 if current else 0)
+        if current and length + addition > MAX_TELEGRAM_LENGTH:
+            chunks.append("\n".join(current))
+            current, length = [], 0
+        current.append(line[:MAX_TELEGRAM_LENGTH])
+        length += len(current[-1]) + (1 if len(current) > 1 else 0)
+    if current:
+        chunks.append("\n".join(current))
+    for chunk in chunks or [""]:
+        await message.reply_text(chunk)
 
 
 async def start_command(update, context) -> None:
@@ -437,11 +504,25 @@ async def holdings_command(update, context) -> None:
 
 async def addholding_command(update, context) -> None:
     if len(context.args) < 4:
-        await _reply(update, "Usage: /addholding TICKER MARKET QTY AVG_PRICE")
+        await _reply(update, "Usage: /addholding TICKER MARKET QTY AVG_PRICE\nExample: /addholding 2488.KL Malaysia 20 4.81")
         return
     ticker, market, qty, avg = context.args[:4]
-    add_holding(ticker, market, float(qty), float(avg))
-    await _reply(update, f"Added holding: {ticker.upper()}")
+    if market.casefold() not in {region.casefold() for region in config.REGIONS}:
+        await _reply(update, f"Invalid market '{market}'. Use Malaysia or US.\nUse the ticker, not a company name. Example: /addholding 2488.KL Malaysia 20 4.81")
+        return
+    market = next(region for region in config.REGIONS if region.casefold() == market.casefold())
+    try:
+        clean_ticker = normalize_requested_ticker(ticker)
+        quantity = float(qty)
+        average_price = float(avg)
+    except ValueError:
+        await _reply(update, "Invalid ticker, quantity, or price. Example: /addholding 2488.KL Malaysia 20 4.81")
+        return
+    if quantity <= 0 or average_price <= 0:
+        await _reply(update, "Quantity and average price must be greater than zero.")
+        return
+    add_holding(clean_ticker, market, quantity, average_price)
+    await _reply(update, f"Added holding: {clean_ticker} | {market} | Qty {quantity:g} | Avg {average_price:g}")
 
 
 async def removeholding_command(update, context) -> None:
@@ -469,6 +550,89 @@ async def clearholdings_command(update, context) -> None:
 async def signals_command(update, context) -> None:
     frame = load_output_csv("latest_signals.csv")
     await _reply(update, build_signals_message(frame))
+
+
+async def analysedstocks_command(update, context) -> None:
+    stocks = list_analysed_stocks(load_output_csv("latest_signals.csv"))
+    if stocks.empty:
+        await _reply(update, "No saved analysis found. Run /analyze first.")
+        return
+    market = context.args[0] if context.args else None
+    try:
+        filtered = filter_analysed_stocks(stocks, market)
+    except ValueError as exc:
+        await _reply(update, f"{exc}\nUsage: /analysedstocks Malaysia or /analysedstocks US")
+        return
+    if filtered.empty:
+        available = ", ".join(sorted(stocks["market"].dropna().astype(str).unique()))
+        await _reply(update, f"No {market} stocks exist in the latest saved run. Available markets: {available}. Run /analyze for both markets to refresh them.")
+        return
+    await _send_stock_chooser(update.message, filtered, 0)
+
+
+async def _send_stock_chooser(message, stocks: pd.DataFrame, page: int, edit: bool = False) -> None:
+    from telegram import InlineKeyboardButton, InlineKeyboardMarkup
+
+    page_size = 12
+    page_count = max(1, (len(stocks) + page_size - 1) // page_size)
+    page = max(0, min(page, page_count - 1))
+    subset = stocks.iloc[page * page_size:(page + 1) * page_size]
+    buttons = [[InlineKeyboardButton(f"{row.ticker} — {row.company_name}", callback_data=f"stockanalysis:{row.ticker}")] for row in subset.itertuples()]
+    market_key = "ALL" if stocks["market"].nunique() > 1 else str(stocks["market"].iloc[0]).upper()
+    navigation = []
+    if page > 0:
+        navigation.append(InlineKeyboardButton("◀ Previous", callback_data=f"stockpage:{market_key}:{page - 1}"))
+    if page + 1 < page_count:
+        navigation.append(InlineKeyboardButton("Next ▶", callback_data=f"stockpage:{market_key}:{page + 1}"))
+    if navigation:
+        buttons.append(navigation)
+    markets = ", ".join(sorted(stocks["market"].dropna().astype(str).unique()))
+    text = f"Choose a company ({len(stocks)} stocks; {markets})\nPage {page + 1} of {page_count}\n\nFilter with /analysedstocks Malaysia or /analysedstocks US."
+    markup = InlineKeyboardMarkup(buttons)
+    if edit:
+        await message.edit_text(text, reply_markup=markup)
+    else:
+        await message.reply_text(text, reply_markup=markup)
+
+
+async def analysedstocks_callback(update, context) -> None:
+    query = update.callback_query
+    await query.answer()
+    data = str(query.data or "")
+    signals = load_output_csv("latest_signals.csv")
+    stocks = list_analysed_stocks(signals)
+    if data.startswith("stockpage:"):
+        _, market, page_text = data.split(":", 2)
+        filtered = stocks if market == "ALL" else filter_analysed_stocks(stocks, market)
+        await _send_stock_chooser(query.message, filtered, int(page_text), edit=True)
+        return
+    if data.startswith("stockanalysis:"):
+        ticker = data.split(":", 1)[1]
+        detail = get_stock_analysis(signals, load_output_csv("overbought_oversold.csv"), ticker)
+        if detail is None:
+            await query.message.reply_text(f"Ticker {ticker} is no longer present in the latest saved analysis.")
+            return
+        await _reply_long_message(query.message, format_stock_analysis(detail))
+
+
+async def stockanalysis_command(update, context) -> None:
+    if not context.args:
+        await _reply(update, "Usage: /stockanalysis TICKER (example: /stockanalysis AAPL)")
+        return
+    try:
+        ticker = normalize_requested_ticker(context.args[0])
+    except ValueError as exc:
+        await _reply(update, str(exc))
+        return
+    signals = load_output_csv("latest_signals.csv")
+    if signals.empty:
+        await _reply(update, "No saved analysis found. Run /analyze first.")
+        return
+    detail = get_stock_analysis(signals, load_output_csv("overbought_oversold.csv"), ticker)
+    if detail is None:
+        await _reply(update, f"Ticker {ticker} was not analysed in the latest run. Use /analysedstocks to view available tickers.")
+        return
+    await _reply_long(update, format_stock_analysis(detail))
 
 
 async def signals_my_command(update, context) -> None:
@@ -504,6 +668,84 @@ async def sellalerts_command(update, context) -> None:
     await _reply(update, _format_holdings_alerts(frame, 10))
 
 
+async def tradestatus_command(update, context) -> None:
+    ticker = context.args[0] if context.args else None
+    holdings = list_holdings()
+    signals = load_output_csv("latest_signals.csv")
+    conditions = load_output_csv("overbought_oversold.csv")
+    if not holdings:
+        await _reply(update, "No holdings saved. Add one with /addholding TICKER MARKET QTY PRICE.")
+        return
+    try:
+        reports = analyze_trade_statuses(
+            holdings, signals, conditions, ticker,
+        )
+    except ValueError as exc:
+        await _reply(update, str(exc))
+        return
+    if not reports:
+        await _reply(update, f"Ticker {ticker.strip().upper()} is not in your saved holdings. Use /holdings to view them.")
+        return
+    body = "\n\n".join(format_trade_status(report) for report in reports)
+    await _reply_long(update, body)
+
+
+def build_market_conditions_message(frame: pd.DataFrame, state: str, market: str | None = None, top_n: int = 10) -> str:
+    title = f"{market + ' ' if market else ''}{state.title()} Conditions"
+    if frame.empty:
+        return f"{title}\nNo saved results. Run /analyze first."
+    filtered = frame[frame["condition_classification"].str.contains(state.upper(), na=False)]
+    if market:
+        filtered = filtered[filtered["region"] == market]
+    score_column = f"{state.lower()}_score"
+    filtered = filtered.sort_values(score_column, ascending=False)
+    if filtered.empty:
+        return f"{title}\nNone found in the latest analysis."
+    lines = [title, "Condition alone is not a BUY or SELL signal."]
+    for row in filtered.head(top_n).itertuples():
+        confirmed = "Yes" if str(row.condition_classification).endswith("REVERSAL_CONFIRMED") else "No"
+        indicators = f"RSI {_float_value(row.rsi):.1f} | Stoch {_float_value(row.stoch_k):.1f}/{_float_value(row.stoch_d):.1f} | BB %B {_float_value(row.bollinger_percent_b):.2f}"
+        lines.extend([
+            "",
+            f"{_display_company(row)} | {str(row.condition_classification).replace('_', ' ')}",
+            f"{state.title()}: {_float_value(getattr(row, score_column)):.0f}/100 | Confidence: {_float_value(row.condition_confidence):.0f}/100",
+            indicators,
+            f"Context: {str(row.trend_context).replace('_', ' ').title()} | Reversal confirmed: {confirmed}",
+            f"Why: {row.rationale}",
+        ])
+        if str(row.risk_warnings or ""):
+            lines.append(f"Warning: {row.risk_warnings}")
+    return _trim_message("\n".join(lines))
+
+
+async def _market_conditions_command(update, state: str, market: str | None = None) -> None:
+    await _reply(update, build_market_conditions_message(load_output_csv("overbought_oversold.csv"), state, market))
+
+
+async def oversold_command(update, context) -> None:
+    await _market_conditions_command(update, "oversold")
+
+
+async def oversold_my_command(update, context) -> None:
+    await _market_conditions_command(update, "oversold", "Malaysia")
+
+
+async def oversold_us_command(update, context) -> None:
+    await _market_conditions_command(update, "oversold", "US")
+
+
+async def overbought_command(update, context) -> None:
+    await _market_conditions_command(update, "overbought")
+
+
+async def overbought_my_command(update, context) -> None:
+    await _market_conditions_command(update, "overbought", "Malaysia")
+
+
+async def overbought_us_command(update, context) -> None:
+    await _market_conditions_command(update, "overbought", "US")
+
+
 def readguide_text() -> str:
     return "\n".join(
         [
@@ -529,14 +771,15 @@ def readguide_text() -> str:
             "Avoid: weak, negative, or risky setup.",
             "Sell Alert: a saved holding has a recent SELL signal.",
             "Risk Alert: a saved holding has risk conditions such as severe drawdown, stale/bad data, or weak performance.",
+            "Overbought/oversold: current conditions, not automatic SELL/BUY instructions. A reversal-confirmed label additionally needs independent evidence and an exit event.",
             "",
             "Useful commands:",
-            "/signals shows both markets. /signals-my and /signals-us filter by market.",
-            "/strongbuy shows both markets. /strongbuymy and /strongbuy-us filter by market.",
+            "/signals shows both markets. /signalsmy and /signalsus filter by market.",
+            "/strongbuy shows both markets. /strongbuymy and /strongbuyus filter by market.",
             "/sellalerts checks your saved holdings. Add holdings with /addholding TICKER MARKET QTY AVG_PRICE.",
             "/status shows the latest run counts and timestamp.",
             "",
-            "Important: this is research and paper-trading support only. No automatic trades are placed. Always review manually in Moomoo before trading.",
+            "Important: this is research and paper-trading support only. No automatic trades are placed. Always review manually with your broker before trading.",
         ]
     )
 
@@ -582,6 +825,7 @@ def analysismethod_text() -> str:
             "Insufficient Evidence means the signal is old, history is short, data is stale, trades are too few, or the result is fragile.",
             "Avoid means the setup is weak, negative, or risky.",
             "Sell Alert and Risk Alert only apply to stocks you saved with /addholding.",
+            "Separately, RSI, Stochastic, Williams %R, Bollinger %B, and MFI identify overbought/oversold conditions. Reversal confirmation and trend context are scored independently; an extreme oscillator alone is never converted into BUY or SELL.",
             "",
             "8. Save outputs",
             "Results are saved in outputs/latest_signals.csv, strong_signals.csv, holdings_alerts.csv, and run_summary.json. Telegram commands read these saved outputs.",
@@ -636,6 +880,9 @@ async def status_command(update, context) -> None:
                 f"Stocks analyzed: {summary.get('stocks_analyzed', 0)}",
                 f"Strong Buy: {summary.get('strong_buy_count', 0)}",
                 f"Holdings alerts: {summary.get('holdings_alert_count', 0)}",
+                f"Oversold: {summary.get('market_conditions', {}).get('oversold_count', 0)}",
+                f"Overbought: {summary.get('market_conditions', {}).get('overbought_count', 0)}",
+                f"Reversal confirmed: {summary.get('market_conditions', {}).get('reversal_confirmed_count', 0)}",
             ]
         ),
     )
@@ -643,16 +890,23 @@ async def status_command(update, context) -> None:
 
 def help_text() -> str:
     lines = [
-        "Telegram Stock Signal Bot",
+        "STOCK SIGNAL BOT",
         "",
-        "Commands:",
+        "Quick start:",
+        "1. Run /analyze for fresh results",
+        "2. Open /strongbuy to see the best candidates",
+        "3. Use /readguide if a result is unclear",
     ]
-    lines.extend(f"{command} - {description}" for command, description in HELP_COMMANDS)
+    for heading, commands in HELP_SECTIONS:
+        lines.extend(["", heading])
+        lines.extend(f"{command} — {description}" for command, description in commands)
     lines.extend(
         [
             "",
-            "Markets: Malaysia and US only.",
-            "Research and paper-trading support only. No automatic trades are placed.",
+            "Example: /addholding AAPL US 10 190.50",
+            "",
+            "Analysis: 1D (daily) candles | Malaysia + US",
+            "Research only—this bot never places trades.",
         ]
     )
     return "\n".join(lines)
@@ -663,7 +917,7 @@ def run_bot() -> bool:
         print("TELEGRAM_BOT_TOKEN is not configured. Copy .env.example to .env and add your token.")
         return False
     try:
-        from telegram.ext import Application, CommandHandler, MessageHandler, filters
+        from telegram.ext import Application, CallbackQueryHandler, CommandHandler, MessageHandler, filters
     except ImportError:
         print("python-telegram-bot is not installed. Run pip install -r requirements.txt.")
         return False
@@ -682,6 +936,10 @@ def run_bot() -> bool:
         application.add_handler(CommandHandler("clearholdings", clearholdings_command))
         application.add_handler(MessageHandler(filters.Regex(r"^/signals-my(?:@\w+)?(?:\s|$)"), signals_my_command))
         application.add_handler(MessageHandler(filters.Regex(r"^/signals-us(?:@\w+)?(?:\s|$)"), signals_us_command))
+        application.add_handler(MessageHandler(filters.Regex(r"^/oversold-my(?:@\w+)?(?:\s|$)"), oversold_my_command))
+        application.add_handler(MessageHandler(filters.Regex(r"^/oversold-us(?:@\w+)?(?:\s|$)"), oversold_us_command))
+        application.add_handler(MessageHandler(filters.Regex(r"^/overbought-my(?:@\w+)?(?:\s|$)"), overbought_my_command))
+        application.add_handler(MessageHandler(filters.Regex(r"^/overbought-us(?:@\w+)?(?:\s|$)"), overbought_us_command))
         application.add_handler(MessageHandler(filters.Regex(r"^/strongbuy-my(?:@\w+)?(?:\s|$)"), strongbuy_my_command))
         application.add_handler(MessageHandler(filters.Regex(r"^/strongbuy-us(?:@\w+)?(?:\s|$)"), strongbuy_us_command))
         application.add_handler(MessageHandler(filters.Regex(r"^/update-universe(?:@\w+)?(?:\s|$)"), update_universe_command))
@@ -689,12 +947,24 @@ def run_bot() -> bool:
         application.add_handler(MessageHandler(filters.Regex(r"^/read-guide(?:@\w+)?(?:\s|$)"), readguide_command))
         application.add_handler(MessageHandler(filters.Regex(r"^/analysis-method(?:@\w+)?(?:\s|$)"), analysismethod_command))
         application.add_handler(CommandHandler("signals", signals_command))
+        application.add_handler(CommandHandler("signalsmy", signals_my_command))
+        application.add_handler(CommandHandler("signalsus", signals_us_command))
+        application.add_handler(CommandHandler("analysedstocks", analysedstocks_command))
+        application.add_handler(CommandHandler("stockanalysis", stockanalysis_command))
+        application.add_handler(CallbackQueryHandler(analysedstocks_callback, pattern=r"^(stockanalysis|stockpage):"))
         application.add_handler(CommandHandler("signals_my", signals_my_command))
         application.add_handler(CommandHandler("signals_us", signals_us_command))
         application.add_handler(CommandHandler("strongbuy", strongbuy_command))
         application.add_handler(CommandHandler(["strongbuymy", "strongbuy_my"], strongbuy_my_command))
-        application.add_handler(CommandHandler("strongbuy_us", strongbuy_us_command))
+        application.add_handler(CommandHandler(["strongbuyus", "strongbuy_us"], strongbuy_us_command))
         application.add_handler(CommandHandler("sellalerts", sellalerts_command))
+        application.add_handler(CommandHandler("tradestatus", tradestatus_command))
+        application.add_handler(CommandHandler("oversold", oversold_command))
+        application.add_handler(CommandHandler(["oversold_my", "oversoldmy"], oversold_my_command))
+        application.add_handler(CommandHandler(["oversold_us", "oversoldus"], oversold_us_command))
+        application.add_handler(CommandHandler("overbought", overbought_command))
+        application.add_handler(CommandHandler(["overbought_my", "overboughtmy"], overbought_my_command))
+        application.add_handler(CommandHandler(["overbought_us", "overboughtus"], overbought_us_command))
         application.add_handler(CommandHandler(["readguide", "read_guide"], readguide_command))
         application.add_handler(CommandHandler(["analysismethod", "analysis_method"], analysismethod_command))
         application.add_handler(
@@ -705,6 +975,7 @@ def run_bot() -> bool:
         )
         application.add_handler(CommandHandler("analyze", analyze_command))
         application.add_handler(CommandHandler("status", status_command))
+        application.add_error_handler(telegram_error_handler)
         print("Telegram bot is running. Press Ctrl+C to stop.")
         application.run_polling()
     return True

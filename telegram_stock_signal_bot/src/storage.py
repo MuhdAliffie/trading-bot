@@ -14,6 +14,8 @@ DAILY_OUTPUT_FILES = [
     "latest_signals.csv",
     "strong_signals.csv",
     "holdings_alerts.csv",
+    "overbought_oversold.csv",
+    "market_condition_evaluation.csv",
     "run_summary.json",
 ]
 
@@ -50,4 +52,3 @@ def load_output_csv(filename: str) -> pd.DataFrame:
     if not path.exists():
         return pd.DataFrame()
     return pd.read_csv(path)
-

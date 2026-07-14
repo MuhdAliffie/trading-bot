@@ -1,4 +1,9 @@
+import asyncio
+from types import SimpleNamespace
+from unittest.mock import Mock
+
 import pandas as pd
+from telegram.error import NetworkError
 
 from src.telegram_bot import (
     HELP_COMMANDS,
@@ -6,11 +11,47 @@ from src.telegram_bot import (
     analysismethod_text,
     build_signals_message,
     build_strongbuy_message,
+    build_market_conditions_message,
     format_universe_refresh_message,
     format_analysis_messages,
     help_text,
     readguide_text,
+    telegram_error_handler,
 )
+
+
+def test_market_condition_telegram_format_is_compact_and_not_trade_instruction():
+    frame = pd.DataFrame([{
+        "ticker": "AAPL", "company_name": "Apple", "region": "US",
+        "condition_classification": "OVERSOLD_REVERSAL_CONFIRMED", "oversold_score": 75,
+        "condition_confidence": 82, "rsi": 28, "stoch_k": 18, "stoch_d": 15,
+        "bollinger_percent_b": .08, "trend_context": "UPTREND_PULLBACK",
+        "rationale": "Three independent families with bullish confirmation.", "risk_warnings": "",
+    }])
+    text = build_market_conditions_message(frame, "oversold", "US")
+    assert len(text) <= MAX_TELEGRAM_LENGTH
+    assert "not a BUY or SELL signal" in text
+    assert "Reversal confirmed: Yes" in text
+
+
+def test_telegram_network_errors_are_logged_as_recoverable(caplog):
+    error = NetworkError("temporary read failure")
+    context = SimpleNamespace(error=error)
+
+    asyncio.run(telegram_error_handler(None, context))
+
+    assert "polling will retry" in caplog.text
+
+
+def test_unexpected_telegram_errors_keep_traceback_details(monkeypatch):
+    log_error = Mock()
+    monkeypatch.setattr("src.telegram_bot.logger.error", log_error)
+    error = RuntimeError("handler failed")
+
+    asyncio.run(telegram_error_handler(None, SimpleNamespace(error=error)))
+
+    log_error.assert_called_once()
+    assert log_error.call_args.kwargs["exc_info"][1] is error
 
 
 def test_telegram_message_formatting_is_reasonable_length():
@@ -209,7 +250,7 @@ def test_readguide_text_explains_bot_response_fields():
     assert "Strong Buy" in text
     assert "No Strong Buy. Top Watch Candidates" in text
     assert "Sell Alert" in text
-    assert "/signals-my" in text
+    assert "/signalsmy" in text
 
 
 def test_analysismethod_text_explains_analysis_pipeline():
