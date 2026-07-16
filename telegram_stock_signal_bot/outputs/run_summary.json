@@ -1,9 +1,10 @@
 {
-  "run_started_utc": "2026-07-14T09:05:53+00:00",
-  "run_finished_utc": "2026-07-14T09:09:16+00:00",
-  "elapsed_seconds": 202.58,
+  "run_started_utc": "2026-07-16T02:07:39+00:00",
+  "run_finished_utc": "2026-07-16T02:19:16+00:00",
+  "elapsed_seconds": 697.27,
   "markets_analyzed": [
-    "Malaysia"
+    "Malaysia",
+    "US"
   ],
   "strategies_used": [
     "Supertrend",
@@ -13,32 +14,40 @@
     "VWAP",
     "MACD"
   ],
-  "stocks_requested": 100,
-  "stocks_analyzed": 100,
-  "strong_buy_count": 1,
-  "holdings_alert_count": 3,
+  "stocks_requested": 200,
+  "stocks_analyzed": 200,
+  "strong_buy_count": 7,
+  "holdings_alert_count": 2,
   "market_conditions": {
-    "oversold_count": 16,
-    "overbought_count": 16,
+    "oversold_count": 29,
+    "overbought_count": 34,
     "strong_or_extreme_count": 2,
-    "reversal_confirmed_count": 5,
+    "reversal_confirmed_count": 7,
     "by_market": {
       "Malaysia": {
-        "NEUTRAL": 68,
-        "DEVELOPING_OVERSOLD": 12,
-        "DEVELOPING_OVERBOUGHT": 9,
-        "OVERBOUGHT_REVERSAL_CONFIRMED": 4,
-        "OVERSOLD": 3,
+        "NEUTRAL": 71,
+        "DEVELOPING_OVERBOUGHT": 12,
+        "DEVELOPING_OVERSOLD": 9,
+        "OVERSOLD_REVERSAL_CONFIRMED": 3,
+        "OVERBOUGHT_REVERSAL_CONFIRMED": 2,
         "STRONGLY_OVERBOUGHT": 2,
-        "OVERSOLD_REVERSAL_CONFIRMED": 1,
+        "OVERSOLD": 1,
         "OVERBOUGHT": 1
+      },
+      "US": {
+        "NEUTRAL": 66,
+        "DEVELOPING_OVERBOUGHT": 14,
+        "DEVELOPING_OVERSOLD": 13,
+        "OVERBOUGHT": 3,
+        "OVERSOLD_REVERSAL_CONFIRMED": 2,
+        "OVERSOLD": 1
       }
     }
   },
   "failed_tickers": [],
   "warnings": [],
   "dry_run": false,
-  "send_telegram_requested": false,
+  "send_telegram_requested": true,
   "removed_daily_outputs": [
     "latest_signals.csv",
     "strong_signals.csv",
@@ -54,5 +63,6 @@
     "overbought_oversold": "C:\\Users\\alifie\\Documents\\Project\\trading-bot\\telegram_stock_signal_bot\\outputs\\overbought_oversold.csv",
     "market_condition_evaluation": "C:\\Users\\alifie\\Documents\\Project\\trading-bot\\telegram_stock_signal_bot\\outputs\\market_condition_evaluation.csv"
   },
-  "disclaimer": "Research and paper-trading support only. No automatic trades were placed."
+  "disclaimer": "Research and paper-trading support only. No automatic trades were placed.",
+  "telegram_sent": true
 }

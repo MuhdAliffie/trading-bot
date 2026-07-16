@@ -498,6 +498,11 @@ async def start_command(update, context) -> None:
     await _reply(update, help_text())
 
 
+async def unknown_command(update, context) -> None:
+    command = (update.message.text or "").split(maxsplit=1)[0]
+    await _reply(update, f"Unknown command: {command}\nUse /help to see the available commands.")
+
+
 async def holdings_command(update, context) -> None:
     await _reply(update, _holdings_text())
 
@@ -522,7 +527,33 @@ async def addholding_command(update, context) -> None:
         await _reply(update, "Quantity and average price must be greater than zero.")
         return
     add_holding(clean_ticker, market, quantity, average_price)
-    await _reply(update, f"Added holding: {clean_ticker} | {market} | Qty {quantity:g} | Avg {average_price:g}")
+    await _reply(
+        update,
+        f"Added holding: {clean_ticker} | {market} | Qty {quantity:g} | Avg {average_price:g}\n"
+        "Fetching market data and analyzing it now...",
+    )
+    try:
+        from src.signal_engine import analyze_new_holding
+
+        result = await asyncio.to_thread(analyze_new_holding, clean_ticker, market)
+    except Exception as exc:
+        logger.exception("Immediate holding analysis failed for %s", clean_ticker)
+        await _reply(update, f"The holding was saved, but analysis failed: {exc}\nTry /analyze later.")
+        return
+    if not result["success"]:
+        warning = result["warnings"][0] if result["warnings"] else "No market data was returned."
+        await _reply(update, f"The holding was saved, but {clean_ticker} could not be analyzed.\n{warning}")
+        return
+
+    detail = get_stock_analysis(
+        load_output_csv("latest_signals.csv"),
+        load_output_csv("overbought_oversold.csv"),
+        clean_ticker,
+    )
+    if detail is None:
+        await _reply(update, f"Analysis finished for {clean_ticker} across {result['strategy_count']} strategies.")
+        return
+    await _reply_long(update, "Analysis finished for your new holding.\n\n" + format_stock_analysis(detail))
 
 
 async def removeholding_command(update, context) -> None:
@@ -930,7 +961,7 @@ def run_bot() -> bool:
         application.add_handler(CommandHandler("start", start_command))
         application.add_handler(CommandHandler("help", start_command))
         application.add_handler(CommandHandler("holdings", holdings_command))
-        application.add_handler(CommandHandler("addholding", addholding_command))
+        application.add_handler(CommandHandler(["addholding", "addholdings"], addholding_command))
         application.add_handler(CommandHandler("removeholding", removeholding_command))
         application.add_handler(CommandHandler("updateholding", updateholding_command))
         application.add_handler(CommandHandler("clearholdings", clearholdings_command))
@@ -975,6 +1006,7 @@ def run_bot() -> bool:
         )
         application.add_handler(CommandHandler("analyze", analyze_command))
         application.add_handler(CommandHandler("status", status_command))
+        application.add_handler(MessageHandler(filters.COMMAND, unknown_command))
         application.add_error_handler(telegram_error_handler)
         print("Telegram bot is running. Press Ctrl+C to stop.")
         application.run_polling()

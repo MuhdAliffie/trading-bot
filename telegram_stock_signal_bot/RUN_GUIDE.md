@@ -269,6 +269,14 @@ python main.py bot
 
 The bot uses polling and keeps running until you press `Ctrl+C`.
 
+During development, enable automatic restart:
+
+```powershell
+python main.py bot --reload
+```
+
+The reloader watches `main.py`, `config.py`, `.env`, and Python files under `src/`. Saving a change restarts the bot; press `Ctrl+C` once to stop everything.
+
 Useful Telegram commands:
 
 ```text

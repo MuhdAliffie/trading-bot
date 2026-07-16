@@ -1,6 +1,6 @@
 import asyncio
 from types import SimpleNamespace
-from unittest.mock import Mock
+from unittest.mock import AsyncMock, Mock
 
 import pandas as pd
 from telegram.error import NetworkError
@@ -8,6 +8,7 @@ from telegram.error import NetworkError
 from src.telegram_bot import (
     HELP_COMMANDS,
     MAX_TELEGRAM_LENGTH,
+    addholding_command,
     analysismethod_text,
     build_signals_message,
     build_strongbuy_message,
@@ -17,6 +18,7 @@ from src.telegram_bot import (
     help_text,
     readguide_text,
     telegram_error_handler,
+    unknown_command,
 )
 
 
@@ -52,6 +54,39 @@ def test_unexpected_telegram_errors_keep_traceback_details(monkeypatch):
 
     log_error.assert_called_once()
     assert log_error.call_args.kwargs["exc_info"][1] is error
+
+
+def test_unknown_command_replies_with_help_direction():
+    message = SimpleNamespace(text="/notacommand something", reply_text=AsyncMock())
+
+    asyncio.run(unknown_command(SimpleNamespace(message=message), SimpleNamespace()))
+
+    message.reply_text.assert_awaited_once_with(
+        "Unknown command: /notacommand\nUse /help to see the available commands."
+    )
+
+
+def test_addholding_saves_then_immediately_analyzes(monkeypatch):
+    save_holding = Mock()
+    analyze_holding = Mock(return_value={"success": True, "strategy_count": 6, "warnings": []})
+    monkeypatch.setattr("src.telegram_bot.add_holding", save_holding)
+    monkeypatch.setattr("src.signal_engine.analyze_new_holding", analyze_holding)
+    monkeypatch.setattr("src.telegram_bot.load_output_csv", lambda filename: pd.DataFrame())
+    monkeypatch.setattr("src.telegram_bot.get_stock_analysis", lambda *args: None)
+    message = SimpleNamespace(text="/addholding 2429.KL Malaysia 32 0.355", reply_text=AsyncMock())
+
+    asyncio.run(
+        addholding_command(
+            SimpleNamespace(message=message),
+            SimpleNamespace(args=["2429.KL", "Malaysia", "32", "0.355"]),
+        )
+    )
+
+    save_holding.assert_called_once_with("2429.KL", "Malaysia", 32.0, 0.355)
+    analyze_holding.assert_called_once_with("2429.KL", "Malaysia")
+    replies = [call.args[0] for call in message.reply_text.await_args_list]
+    assert "Fetching market data and analyzing it now" in replies[0]
+    assert "Analysis finished for 2429.KL across 6 strategies" in replies[1]
 
 
 def test_telegram_message_formatting_is_reasonable_length():

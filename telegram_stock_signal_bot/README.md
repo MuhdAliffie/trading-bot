@@ -59,6 +59,14 @@ python main.py bot
 python main.py schedule
 ```
 
+For development, run the Telegram bot with automatic restart enabled:
+
+```bash
+python main.py bot --reload
+```
+
+Saving `main.py`, `config.py`, `.env`, or any Python file under `src/` restarts the bot automatically. Press `Ctrl+C` once to stop both the reloader and the bot.
+
 Use `--dry-run` to test the full pipeline with deterministic synthetic OHLCV data and no network download.
 
 ## CLI

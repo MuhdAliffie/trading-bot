@@ -7,6 +7,7 @@ import pandas as pd
 
 import config
 from src.analysis_browser import format_analysed_stocks, format_stock_analysis, get_stock_analysis, list_analysed_stocks, normalize_requested_ticker
+from src.dev_reloader import run_bot_with_reload
 from src.holdings import add_holding, clear_holdings, list_holdings, remove_holding, update_holding
 from src.scheduler import run_scheduler
 from src.signal_engine import run_daily_analysis
@@ -30,7 +31,9 @@ def build_parser() -> argparse.ArgumentParser:
     analyze.add_argument("--send-telegram", action="store_true")
     analyze.add_argument("--dry-run", action="store_true")
 
-    subparsers.add_parser("bot", help="Run Telegram bot command listener.")
+    bot = subparsers.add_parser("bot", help="Run Telegram bot command listener.")
+    bot.add_argument("--reload", action="store_true", help="Restart the bot automatically when source files change.")
+    bot.add_argument("--reload-interval", type=float, default=0.75, help="File-watch interval in seconds.")
     subparsers.add_parser("schedule", help="Run the built-in daily scheduler.")
     subparsers.add_parser("signals", help="Print latest saved signals.")
     subparsers.add_parser("analysed-stocks", help="List stocks from the latest saved analysis.")
@@ -203,6 +206,10 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Updated watchlists: Malaysia={counts['Malaysia']}, US={counts['US']}")
         return 0
     if args.command == "bot":
+        if args.reload:
+            if args.reload_interval <= 0:
+                parser.error("--reload-interval must be greater than zero")
+            return run_bot_with_reload(config.BASE_DIR, args.reload_interval)
         run_bot()
         return 0
     if args.command == "schedule":

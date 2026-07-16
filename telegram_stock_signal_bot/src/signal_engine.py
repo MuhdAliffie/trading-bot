@@ -14,7 +14,7 @@ from src.holdings import holdings_by_ticker, list_holdings
 from src.indicators import calculate_selected_strategies
 from src.market_conditions import CONDITION_COLUMNS, analyze_market_condition, evaluate_forward_returns, summarize_forward_returns
 from src.signal_scoring import label_signal, score_signal
-from src.storage import clear_daily_outputs, save_dataframe, save_json
+from src.storage import clear_daily_outputs, load_output_csv, save_dataframe, save_json
 from src.universe import load_universe
 from src.utils import ensure_directories, now_local, setup_logging
 from src.validation import validate_ohlcv
@@ -297,6 +297,73 @@ def build_holdings_alerts(signals_df: pd.DataFrame, holdings: list[dict], condit
     return pd.DataFrame(output_rows, columns=HOLDINGS_COLUMNS)
 
 
+def _replace_ticker_rows(existing: pd.DataFrame, new_rows: pd.DataFrame, ticker: str, columns: list[str]) -> pd.DataFrame:
+    if not existing.empty and "ticker" in existing.columns:
+        existing = existing[existing["ticker"].astype(str).str.upper() != ticker]
+    combined = pd.concat([existing, new_rows], ignore_index=True)
+    for column in columns:
+        if column not in combined.columns:
+            combined[column] = ""
+    return combined[columns]
+
+
+def analyze_new_holding(ticker: str, market: str) -> dict:
+    """Fetch, analyze, and merge one holding without rerunning the full universe."""
+    setup_logging()
+    ensure_directories()
+    clean_ticker = ticker.strip().upper()
+    condition_rows: list[dict] = []
+    rows, warnings = analyze_single_ticker(
+        {"ticker": clean_ticker, "company_name": "", "region": market, "sector": ""},
+        config.SELECTED_STRATEGIES,
+        holdings_by_ticker(),
+        use_cache=True,
+        refresh_data=True,
+        condition_rows=condition_rows,
+    )
+    if not rows:
+        return {"ticker": clean_ticker, "success": False, "warnings": warnings}
+
+    new_signals = pd.DataFrame(rows)
+    signals = _replace_ticker_rows(load_output_csv("latest_signals.csv"), new_signals, clean_ticker, SIGNAL_COLUMNS)
+    signals = signals.sort_values(["decision_label", "score"], ascending=[True, False])
+
+    new_conditions = pd.DataFrame(condition_rows, columns=CONDITION_COLUMNS)
+    conditions = _replace_ticker_rows(
+        load_output_csv("overbought_oversold.csv"), new_conditions, clean_ticker, CONDITION_COLUMNS
+    )
+    if not conditions.empty:
+        conditions = conditions.sort_values("condition_confidence", ascending=False)
+
+    strong = signals[signals["decision_label"] == "Strong Buy"].sort_values("score", ascending=False)
+    alerts = build_holdings_alerts(signals, list_holdings(), conditions)
+    save_dataframe(signals, "latest_signals.csv")
+    save_dataframe(strong, "strong_signals.csv")
+    save_dataframe(conditions, "overbought_oversold.csv")
+    save_dataframe(alerts, "holdings_alerts.csv")
+    return {
+        "ticker": clean_ticker,
+        "success": True,
+        "strategy_count": len(rows),
+        "warnings": warnings,
+    }
+
+
+def include_holdings_in_universe(
+    universe: pd.DataFrame, holdings: list[dict], selected_markets: list[str]
+) -> pd.DataFrame:
+    held_rows = pd.DataFrame(
+        [
+            {"ticker": row["ticker"], "company_name": "", "region": row["market"], "sector": ""}
+            for row in holdings
+            if row["market"] in selected_markets
+        ]
+    )
+    if held_rows.empty:
+        return universe
+    return pd.concat([universe, held_rows], ignore_index=True).drop_duplicates("ticker").reset_index(drop=True)
+
+
 def run_daily_analysis(
     markets: list[str] | None = None,
     strategies: list[str] | None = None,
@@ -324,6 +391,8 @@ def run_daily_analysis(
     universe = load_universe(selected_markets)
     holdings = list_holdings()
     holdings_map = holdings_by_ticker()
+
+    universe = include_holdings_in_universe(universe, holdings, selected_markets)
 
     for universe_row in universe.to_dict("records"):
         rows, warnings = analyze_single_ticker(
